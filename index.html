@@ -20,9 +20,7 @@
   --muted:#bcb3d1;
   --line:#403451;
 }
-
 * { box-sizing:border-box; }
-
 body {
   margin:0;
   background:radial-gradient(ellipse at top left,#302052,var(--bg) 48%);
@@ -30,9 +28,7 @@ body {
   font-family:system-ui,-apple-system,sans-serif;
   min-height:100vh;
 }
-
 button,input,select { font:inherit; }
-
 button {
   cursor:pointer;
   border:0;
@@ -42,244 +38,117 @@ button {
   background:linear-gradient(120deg,var(--purple),#e1c5ff);
   color:#211331;
 }
-
 button:hover { filter:brightness(1.08); }
 button:disabled { opacity:.5;cursor:not-allowed; }
-
 .secondary {
   background:var(--panel2);
   color:white;
   border:1px solid var(--line);
 }
-
-.wrap {
-  max-width:1080px;
-  width:calc(100% - 28px);
-  margin:auto;
-}
-
+.wrap { max-width:1080px;width:calc(100% - 28px);margin:auto; }
 header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:20px 0;
-  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:20px 0;border-bottom:1px solid var(--line);
 }
-
 .brand { display:flex;align-items:center;gap:11px; }
-
 .logo {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
+  width:43px;height:43px;display:grid;place-items:center;
   border-radius:14px;
   background:linear-gradient(135deg,var(--purple),var(--pink));
-  font-size:24px;
-  color:#20112f;
+  font-size:24px;color:#20112f;
 }
-
 h1,h2,h3,p { margin-top:0; }
-
 h1 { font-size:19px;margin-bottom:2px; }
-
-.brand small {
-  color:var(--muted);
-  letter-spacing:2px;
-  font-size:10px;
-}
-
+.brand small { color:var(--muted);letter-spacing:2px;font-size:10px; }
 header button { font-size:12px;padding:10px; }
-
 .hero { padding:48px 0 26px; }
-
 .eyebrow {
-  color:var(--cyan);
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-size:11px;
-  font-weight:800;
+  color:var(--cyan);letter-spacing:2px;text-transform:uppercase;
+  font-size:11px;font-weight:800;
 }
-
 .hero h2 {
-  font-size:clamp(38px,7vw,68px);
-  letter-spacing:-2px;
-  line-height:1.02;
-  margin:14px 0;
+  font-size:clamp(38px,7vw,68px);letter-spacing:-2px;
+  line-height:1.02;margin:14px 0;
 }
-
 .gradient {
   background:linear-gradient(90deg,var(--purple),var(--pink),var(--cyan));
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
+  background-clip:text;-webkit-background-clip:text;color:transparent;
 }
-
-.hero p {
-  color:var(--muted);
-  max-width:600px;
-  line-height:1.7;
-}
-
+.hero p { color:var(--muted);max-width:600px;line-height:1.7; }
 .actions { display:flex;gap:9px;flex-wrap:wrap;margin-top:20px; }
-
 .stats,.games,.columns { display:grid;gap:13px; }
-
 .stats { grid-template-columns:repeat(3,1fr);margin:16px 0 36px; }
-
 .stat,.panel,.game {
-  border:1px solid var(--line);
-  background:#1b1530ef;
-  border-radius:19px;
-  padding:17px;
+  border:1px solid var(--line);background:#1b1530ef;
+  border-radius:19px;padding:17px;
 }
-
 .stat strong { display:block;font-size:24px; }
 .stat span { font-size:12px;color:var(--muted); }
-
 section { margin:35px 0; }
-
 .heading { margin-bottom:16px; }
-
 .heading h3,.panel h3 { font-size:23px;margin-bottom:5px; }
-
-.heading p,.muted {
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.55;
-}
-
+.heading p,.muted { font-size:13px;color:var(--muted);line-height:1.55; }
 .games { grid-template-columns:repeat(3,minmax(0,1fr)); }
-
 .game {
-  min-height:205px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  background:linear-gradient(145deg,#29203f,#19132c);
+  min-height:205px;display:flex;flex-direction:column;
+  align-items:flex-start;background:linear-gradient(145deg,#29203f,#19132c);
 }
-
 .game .emoji { font-size:27px;margin-bottom:10px; }
 .game h3 { font-size:17px;margin-bottom:7px; }
 .game p { font-size:13px;line-height:1.5;color:var(--muted);flex:1; }
 .game button { font-size:12px; }
-
 .columns { grid-template-columns:1fr 1fr; }
-
 .field { display:flex;flex-direction:column;gap:7px;margin:13px 0; }
 .field label { font-size:12px;color:var(--muted); }
-
 input,select {
-  width:100%;
-  padding:12px;
-  background:#100c20;
-  color:white;
-  border:1px solid var(--line);
-  border-radius:11px;
+  width:100%;padding:12px;background:#100c20;color:white;
+  border:1px solid var(--line);border-radius:11px;
 }
-
 .panel>button { margin-top:5px; }
-
 #message {
-  position:fixed;
-  bottom:16px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#f3eaff;
-  color:#211331;
-  padding:12px 17px;
-  border-radius:12px;
-  font-size:13px;
-  font-weight:700;
-  display:none;
-  z-index:20;
-  width:max-content;
-  max-width:90%;
-  box-shadow:0 8px 30px #0008;
-  overflow-wrap:anywhere;
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  background:#f3eaff;color:#211331;padding:12px 17px;
+  border-radius:12px;font-size:13px;font-weight:700;
+  display:none;z-index:20;width:max-content;max-width:90%;
+  box-shadow:0 8px 30px #0008;overflow-wrap:anywhere;
 }
-
-#auth {
-  max-width:480px;
-  margin:28px auto;
-  scroll-margin-top:20px;
-}
-
+#auth { max-width:480px;margin:28px auto;scroll-margin-top:20px; }
 #auth.hidden,.hidden { display:none!important; }
-
 #auth .panel { padding:22px; }
-
 #auth button { margin:5px 5px 0 0; }
-
 .listrow {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px;
-  background:#ffffff08;
-  border:1px solid var(--line);
-  border-radius:12px;
-  margin:8px 0;
-  overflow-wrap:anywhere;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px;background:#ffffff08;
+  border:1px solid var(--line);border-radius:12px;
+  margin:8px 0;overflow-wrap:anywhere;
 }
-
 .small { font-size:12px;color:var(--muted); }
-
 #gamebox {
-  position:fixed;
-  inset:0;
-  background:#080511ef;
-  z-index:15;
-  display:grid;
-  place-items:center;
-  padding:14px;
+  position:fixed;inset:0;background:#080511ef;z-index:15;
+  display:grid;place-items:center;padding:14px;
 }
-
 #gamebox.hidden { display:none; }
-
 .game-modal {
-  width:min(550px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:#1b1530;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:22px;
+  width:min(550px,100%);max-height:90vh;overflow:auto;
+  background:#1b1530;border:1px solid var(--line);
+  border-radius:20px;padding:22px;
 }
-
 .game-modal h2 { font-size:25px; }
-
-#question {
-  font-size:23px;
-  line-height:1.35;
-  font-weight:800;
-  margin:22px 0;
-}
-
+#question { font-size:23px;line-height:1.35;font-weight:800;margin:22px 0; }
 #options { display:grid;gap:10px; }
-
 #options button {
-  text-align:left;
-  background:var(--panel2);
-  color:white;
+  text-align:left;background:var(--panel2);color:white;
   border:1px solid var(--line);
 }
-
 footer {
-  border-top:1px solid var(--line);
-  padding:24px 0;
-  color:var(--muted);
-  font-size:12px;
+  border-top:1px solid var(--line);padding:24px 0;
+  color:var(--muted);font-size:12px;
 }
-
 @media(max-width:700px) {
   .games { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .columns { grid-template-columns:1fr; }
   .hero { padding-top:32px; }
 }
-
 @media(max-width:430px) {
   .games { gap:8px; }
   .game { padding:12px;min-height:220px; }
@@ -308,6 +177,7 @@ footer {
 </header>
 
 <main id="main">
+
 <section class="hero">
   <div class="eyebrow">✦ YOUR SQUAD. YOUR CHAOS.</div>
   <h2>Friendship is a<br><span class="gradient">competitive sport.</span></h2>
@@ -385,6 +255,7 @@ footer {
     </div>
   </div>
 </section>
+
 </main>
 
 <section id="auth" class="hidden" aria-labelledby="authTitle">
@@ -441,6 +312,7 @@ footer {
 <script>
 "use strict";
 
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://scacatgawfnwjizhqbyb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_efXxXreBvkuFOZdVh38BMA_DrRYjKzf";
 
@@ -455,6 +327,8 @@ let score = 0;
 let signupMode = false;
 let messageTimer = null;
 let authBusy = false;
+let answerBusy = false;
+let authListenerReady = false;
 
 const titles = {
   who_knows_me_best:"Who Knows Me Best?",
@@ -503,6 +377,7 @@ const prompts = {
   ]
 };
 
+/* HELPERS */
 function $(id) {
   return document.getElementById(id);
 }
@@ -510,8 +385,10 @@ function $(id) {
 function notify(message) {
   const el = $("message");
   if (!el) return;
+
   el.textContent = String(message || "Something went wrong.");
   el.style.display = "block";
+
   clearTimeout(messageTimer);
   messageTimer = setTimeout(() => {
     el.style.display = "none";
@@ -530,25 +407,35 @@ function safe(value) {
 
 function requireDatabase() {
   if (!db) {
-    notify("Supabase could not load. Check your internet connection and refresh.");
+    notify("Database unavailable. Check your internet connection and refresh.");
     return false;
   }
   return true;
 }
 
-/* Authentication panel */
+function getPlayerName() {
+  return profile?.display_name ||
+    user?.user_metadata?.display_name ||
+    user?.email?.split("@")[0] ||
+    "Player";
+}
+
+function generateCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  return Array.from({length:6}, () =>
+    chars[Math.floor(Math.random() * chars.length)]
+  ).join("");
+}
+
+/* AUTHENTICATION PANEL */
 function showAuth() {
   const section = $("auth");
-  if (!section) {
-    notify("Sign-in section was not found. Check index.html.");
-    return;
-  }
 
   section.classList.remove("hidden");
-  section.scrollIntoView({ behavior:"smooth", block:"start" });
+  section.scrollIntoView({behavior:"smooth",block:"start"});
 
   setTimeout(() => {
-    if (!user) $("email").focus({ preventScroll:true });
+    if (!user) $("email").focus({preventScroll:true});
   }, 350);
 }
 
@@ -561,129 +448,53 @@ function toggleAuthMode() {
 
   $("signupFields").classList.toggle("hidden", !signupMode);
   $("authTitle").textContent = signupMode ? "Join the squad ✨" : "Welcome back 👋";
+
   $("authDescription").textContent = signupMode
     ? "Create your player account."
     : "Sign in to enter the arena.";
+
   $("authSubmit").textContent = signupMode ? "Create account" : "Sign in";
+
   $("switchMode").textContent = signupMode
     ? "I already have an account"
     : "Create an account";
 
-  $("password").autocomplete = signupMode ? "new-password" : "current-password";
+  $("password").autocomplete = signupMode
+    ? "new-password"
+    : "current-password";
 }
 
 function updateAuthButton() {
-  const button = $("authButton");
-
-  button.textContent = user
+  $("authButton").textContent = user
     ? (profile?.display_name || user.email?.split("@")[0] || "My profile")
     : "Sign in";
 }
 
-/* Authentication */
-async function submitAuth(event) {
-  event.preventDefault();
-
-  if (authBusy || !requireDatabase()) return;
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || password.length < 6) {
-    notify("Enter your email and a password with at least 6 characters.");
-    return;
-  }
-
-  const button = $("authSubmit");
-  authBusy = true;
-  button.disabled = true;
-  button.textContent = signupMode ? "Creating account…" : "Signing in…";
-
-  try {
-    if (signupMode) {
-      const display = $("displayName").value.trim() || email.split("@")[0];
-      const username = (
-        $("username").value.trim() || email.split("@")[0]
-      ).toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20);
-
-      if (!username) throw Error("Choose a valid username.");
-
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            display_name:display,
-            username:username
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session && data.user) {
-        user = data.user;
-        await saveProfile(display, username);
-        await afterLogin();
-        notify("Account created. Welcome to the arena!");
-      } else {
-        notify("Account created! Check your email to confirm it, then sign in.");
-        signupMode = true;
-        toggleAuthMode();
-      }
-    } else {
-      const { data, error } = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-      if (!data.user) throw Error("Sign-in did not return a user.");
-
-      user = data.user;
-      await afterLogin();
-      notify("You're in. Let's play!");
-    }
-  } catch (error) {
-    console.error("Authentication error:", error);
-    notify(error?.message || "Authentication failed. Please try again.");
-  } finally {
-    authBusy = false;
-    button.disabled = false;
-    button.textContent = signupMode ? "Create account" : "Sign in";
-  }
-}
-
+/* SAVE AND LOAD PROFILE */
 async function saveProfile(display, username) {
   if (!user || !db) return;
 
-  const { error } = await db.from("game_profiles").upsert({
+  const {error} = await db.from("game_profiles").upsert({
     user_id:user.id,
     display_name:display,
     username:username
-  }, { onConflict:"user_id" });
+  }, {onConflict:"user_id"});
 
-  if (error) console.warn("Profile save:", error.message);
-}
-
-async function afterLogin() {
-  hideAuth();
-  await loadProfile();
-  await loadCounts();
-  await loadLeaderboard();
-  updateAuthButton();
+  if (error) throw error;
 }
 
 async function loadProfile() {
   if (!user || !db) return;
 
-  const { data, error } = await db
+  const {data,error} = await db
     .from("game_profiles")
     .select("*")
-    .eq("user_id", user.id)
+    .eq("user_id",user.id)
     .maybeSingle();
 
-  if (error) console.warn("Profile load:", error.message);
+  if (error) {
+    console.warn("Profile loading:",error.message);
+  }
 
   profile = data || {
     display_name:user.user_metadata?.display_name || user.email?.split("@")[0] || "Player",
@@ -701,41 +512,133 @@ async function loadProfile() {
     <p class="small">Signed in as ${safe(user.email)}</p>
     <button class="secondary" type="button" onclick="signOut()">Sign out</button>
   `;
+
+  updateAuthButton();
 }
 
 async function editProfile() {
   if (!user) return showAuth();
 
-  const display = prompt("Display name:", profile?.display_name || "");
+  const display = prompt("Display name:",profile?.display_name || "");
   if (display === null) return;
 
-  const username = prompt("Username:", profile?.username || "");
+  const username = prompt("Username:",profile?.username || "");
   if (username === null) return;
 
   const clean = username.trim().toLowerCase()
-    .replace(/[^a-z0-9_]/g, "").slice(0, 20);
+    .replace(/[^a-z0-9_]/g,"")
+    .slice(0,20);
 
   if (!clean) return notify("Enter a valid username.");
 
-  const { error } = await db.from("game_profiles").upsert({
-    user_id:user.id,
-    display_name:display.trim() || clean,
-    username:clean
-  }, { onConflict:"user_id" });
+  try {
+    await saveProfile(display.trim() || clean,clean);
+    await loadProfile();
+    await loadLeaderboard();
+    notify("Profile updated.");
+  } catch (error) {
+    notify(error.message || "Could not update profile.");
+  }
+}
 
-  if (error) return notify(error.message);
+/* LOGIN AND REGISTRATION */
+async function submitAuth(event) {
+  event.preventDefault();
+
+  if (authBusy || !requireDatabase()) return;
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || password.length < 6) {
+    notify("Enter your email and a password with at least 6 characters.");
+    return;
+  }
+
+  const button = $("authSubmit");
+
+  authBusy = true;
+  button.disabled = true;
+  button.textContent = signupMode ? "Creating account…" : "Signing in…";
+
+  try {
+    if (signupMode) {
+      const display = $("displayName").value.trim() || email.split("@")[0];
+
+      const username = (
+        $("username").value.trim() || email.split("@")[0]
+      ).toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
+
+      if (!username) throw Error("Choose a valid username.");
+
+      const {data,error} = await db.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{
+            display_name:display,
+            username:username
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        user = data.user;
+        await saveProfile(display,username);
+        await afterLogin();
+        notify("Account created. Welcome to the arena!");
+      } else {
+        signupMode = false;
+        toggleAuthMode();
+        $("email").value = email;
+        notify("Account created! Check your email to confirm, then sign in.");
+      }
+
+    } else {
+      const {data,error} = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+      if (!data.user) throw Error("Sign-in did not return a user.");
+
+      user = data.user;
+      await afterLogin();
+      notify("You're in. Let's play!");
+    }
+
+  } catch (error) {
+    console.error("Authentication:",error);
+    notify(error.message || "Authentication failed.");
+  } finally {
+    authBusy = false;
+    button.disabled = false;
+    button.textContent = signupMode ? "Create account" : "Sign in";
+  }
+}
+
+async function afterLogin() {
+  if (!user) return;
+
+  hideAuth();
 
   await loadProfile();
+  await loadCounts();
   await loadLeaderboard();
-  updateAuthButton();
-  notify("Profile updated.");
 }
 
 async function signOut() {
   if (!requireDatabase()) return;
 
-  const { error } = await db.auth.signOut();
-  if (error) return notify(error.message);
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    notify(error.message);
+    return;
+  }
 
   user = null;
   profile = null;
@@ -750,15 +653,10 @@ async function signOut() {
   notify("Signed out.");
 }
 
-/* Rooms */
-function generateCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return Array.from({ length:6 }, () =>
-    chars[Math.floor(Math.random() * chars.length)]
-  ).join("");
-}
-
+/* ROOM CREATION */
 async function createRoom() {
+  if (!requireDatabase()) return;
+
   if (!user) {
     notify("Sign in before creating a room.");
     showAuth();
@@ -766,28 +664,36 @@ async function createRoom() {
   }
 
   const name = $("roomName").value.trim() ||
-    ${profile?.display_name || "Squad"}'s room;
+    ${getPlayerName()}'s room;
+
   const type = $("roomGame").value;
 
   try {
-    let data, error;
+    let data = null;
+    let error = null;
 
-    for (let i = 0; i < 4; i++) {
-      ({ data, error } = await db.from("game_rooms").insert({
+    for (let i=0;i<4;i++) {
+      const result = await db.from("game_rooms").insert({
         room_name:name,
         join_code:generateCode(),
         game_type:type,
         host_id:user.id,
         status:"waiting"
-      }).select("*").single());
+      }).select("*").single();
+
+      data = result.data;
+      error = result.error;
 
       if (!error) break;
+
       if (!/duplicate|unique/i.test(error.message)) throw error;
     }
 
     if (error) throw error;
+    if (!data) throw Error("Room could not be created.");
 
     room = data;
+
     await addMember(room.id);
 
     $("createdRoom").innerHTML = `
@@ -797,13 +703,16 @@ async function createRoom() {
           <strong style="font-size:23px;letter-spacing:3px">${safe(room.join_code)}</strong>
         </div>
         <button type="button" onclick="copyCode()">Copy</button>
-      </div>`;
+      </div>
+    `;
 
     renderRoom();
     await loadCounts();
+
     notify("Room created! Share the code with your friends.");
+
   } catch (error) {
-    console.error("Create room:", error);
+    console.error("Create room:",error);
     notify(error.message || "Could not create room.");
   }
 }
@@ -814,12 +723,15 @@ async function copyCode() {
   try {
     await navigator.clipboard.writeText(room.join_code);
     notify("Room code copied!");
-  } catch {
-    prompt("Copy your room code:", room.join_code);
+  } catch (error) {
+    prompt("Copy your room code:",room.join_code);
   }
 }
 
+/* JOIN ROOM */
 async function joinRoom() {
+  if (!requireDatabase()) return;
+
   if (!user) {
     notify("Sign in before joining a room.");
     showAuth();
@@ -827,23 +739,37 @@ async function joinRoom() {
   }
 
   const joinCode = $("joinCode").value.trim().toUpperCase();
-  if (!joinCode) return notify("Enter a room code.");
+
+  if (!joinCode) {
+    notify("Enter a room code.");
+    return;
+  }
 
   try {
-    const { data, error } = await db.from("game_rooms")
+    const {data,error} = await db.from("game_rooms")
       .select("*")
-      .eq("join_code", joinCode)
+      .eq("join_code",joinCode)
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw Error("Room not found. Check the code with your friend.");
-    if (data.status === "finished") throw Error("This room has finished.");
+
+    if (!data) {
+      throw Error("Room not found. Check the code with your friend.");
+    }
+
+    if (data.status === "finished") {
+      throw Error("This room has finished.");
+    }
 
     room = data;
+
     await addMember(room.id);
     renderRoom();
+
     notify("You joined " + room.room_name + "!");
+
   } catch (error) {
+    console.error("Join room:",error);
     notify(error.message || "Could not join room.");
   }
 }
@@ -851,16 +777,19 @@ async function joinRoom() {
 async function addMember(roomId) {
   if (!user) return;
 
-  const { error } = await db.from("game_room_members").upsert({
+  const {error} = await db.from("game_room_members").upsert({
     room_id:roomId,
     user_id:user.id,
     score:0
-  }, {
+  },{
     onConflict:"room_id,user_id",
     ignoreDuplicates:true
   });
 
-  if (error) console.warn("Membership:", error.message);
+  if (error) {
+    console.warn("Membership:",error.message);
+    throw error;
+  }
 }
 
 function renderRoom() {
@@ -870,31 +799,42 @@ function renderRoom() {
     <div class="listrow">
       <div>
         <strong>${safe(room.room_name)}</strong>
-        <div class="small">Code: ${safe(room.join_code)} · ${safe(titles[room.game_type] || room.game_type)}</div>
+        <div class="small">
+          Code: ${safe(room.join_code)} ·
+          ${safe(titles[room.game_type] || room.game_type)}
+        </div>
       </div>
       <button type="button" onclick="play('${safe(room.game_type)}')">Play →</button>
-    </div>`;
+    </div>
+  `;
 }
 
+/* WEBSITE STATISTICS */
 async function loadCounts() {
   if (!db) return;
 
   try {
-    const [rooms, players] = await Promise.all([
+    const [rooms,players] = await Promise.all([
       db.from("game_rooms")
-        .select("*", { count:"exact", head:true })
-        .neq("status", "finished"),
+        .select("*",{count:"exact",head:true})
+        .neq("status","finished"),
+
       db.from("game_profiles")
-        .select("*", { count:"exact", head:true })
+        .select("*",{count:"exact",head:true})
     ]);
 
-    $("roomCount").textContent = rooms.error ? "—" : (rooms.count ?? 0);
-    $("playerCount").textContent = players.error ? "—" : (players.count ?? 0);
+    $("roomCount").textContent =
+      rooms.error ? "—" : (rooms.count ?? 0);
+
+    $("playerCount").textContent =
+      players.error ? "—" : (players.count ?? 0);
+
   } catch (error) {
-    console.warn("Counts:", error);
+    console.warn("Counts:",error);
   }
 }
 
+/* LEADERBOARD */
 async function loadLeaderboard() {
   const el = $("leaderboard");
 
@@ -904,10 +844,10 @@ async function loadLeaderboard() {
   }
 
   try {
-    const { data:members, error } = await db.from("game_room_members")
+    const {data:members,error} = await db.from("game_room_members")
       .select("user_id,score")
-      .order("score", { ascending:false })
-      .limit(100);
+      .order("score",{ascending:false})
+      .limit(500);
 
     if (error) throw error;
 
@@ -917,6 +857,7 @@ async function loadLeaderboard() {
     }
 
     const totals = {};
+
     members.forEach(member => {
       totals[member.user_id] =
         (totals[member.user_id] || 0) + (Number(member.score) || 0);
@@ -926,31 +867,36 @@ async function loadLeaderboard() {
       .sort((a,b) => totals[b] - totals[a])
       .slice(0,8);
 
-    const { data:people, error:peopleError } = await db.from("game_profiles")
+    const {data:people,error:peopleError} = await db.from("game_profiles")
       .select("user_id,display_name,username")
-      .in("user_id", ids);
+      .in("user_id",ids);
 
     if (peopleError) throw peopleError;
 
     const byId = Object.fromEntries(
-      (people || []).map(person => [person.user_id, person])
+      (people || []).map(person => [person.user_id,person])
     );
 
-    el.innerHTML = ids.map((id, index) => `
+    el.innerHTML = ids.map((id,index) => `
       <div class="listrow">
         <div>
-          <strong>${index + 1}. ${safe(byId[id]?.display_name || byId[id]?.username || "Player")}</strong>
+          <strong>${index+1}. ${safe(byId[id]?.display_name || byId[id]?.username || "Player")}</strong>
           <div class="small">@${safe(byId[id]?.username || "player")}</div>
         </div>
         <strong>${totals[id]} pts</strong>
-      </div>`).join("");
+      </div>
+    `).join("");
+
   } catch (error) {
+    console.error("Leaderboard:",error);
     el.innerHTML = <p class="muted">Leaderboard couldn't load: ${safe(error.message)}</p>;
   }
 }
 
-/* Games */
+/* START GAMES */
 async function play(type) {
+  if (!requireDatabase()) return;
+
   if (!user) {
     notify("Sign in to play and save your score.");
     showAuth();
@@ -965,15 +911,18 @@ async function play(type) {
   gameType = type;
 
   try {
-    const { data, error } = await db.from("game_questions")
+    const {data,error} = await db.from("game_questions")
       .select("id,game_type,question,option_a,option_b,difficulty")
-      .eq("game_type", type)
+      .eq("game_type",type)
       .limit(60);
 
-    if (error) throw error;
+    if (error) {
+      console.warn("Using built-in questions:",error.message);
+    }
 
-    questions = (data || []).filter(question => question.question);
+    questions = (data || []).filter(q => q.question);
 
+    /* Built-in questions are used if the database has no questions. */
     if (!questions.length) {
       questions = (prompts[type] || prompts.random_chaos).map((item,index) => ({
         id:null,
@@ -985,12 +934,13 @@ async function play(type) {
       }));
     }
 
-    questions.sort(() => Math.random() - 0.5);
+    questions.sort(() => Math.random()-0.5);
 
+    /* Create a solo game room if the player has not joined one. */
     if (!room) {
-      const { data:newRoom, error:roomError } = await db.from("game_rooms")
+      const {data:newRoom,error:roomError} = await db.from("game_rooms")
         .insert({
-          room_name:${profile?.display_name || "Player"}'s game,
+          room_name:${getPlayerName()}'s game,
           join_code:generateCode(),
           game_type:type,
           host_id:user.id,
@@ -999,38 +949,53 @@ async function play(type) {
         .select("*")
         .single();
 
-      if (!roomError) {
+      if (!roomError && newRoom) {
         room = newRoom;
         await addMember(room.id);
         renderRoom();
+        await loadCounts();
       } else {
-        console.warn("Couldn't create solo room:", roomError.message);
+        console.warn("Solo room:",roomError?.message);
       }
     }
 
     questionIndex = 0;
     score = 0;
+    answerBusy = false;
 
     $("gameTitle").textContent = titles[type];
     $("gamebox").classList.remove("hidden");
+
     showQuestion();
+
   } catch (error) {
-    console.error("Start game:", error);
-    notify(error.message || "Could not load game questions.");
+    console.error("Start game:",error);
+    notify(error.message || "Could not start game.");
   }
 }
 
+/* DISPLAY QUESTIONS */
 function showQuestion() {
   const question = questions[questionIndex];
-  if (!question) return finishGame();
+
+  if (!question) {
+    finishGame();
+    return;
+  }
 
   $("progress").textContent =
-    Question ${questionIndex + 1} of ${questions.length};
+    Question ${questionIndex+1} of ${questions.length};
+
   $("question").textContent = question.question;
 
   $("options").innerHTML = `
-    <button type="button" onclick="answer(0)">${safe(question.option_a || "Option A")}</button>
-    <button type="button" onclick="answer(1)">${safe(question.option_b || "Option B")}</button>`;
+    <button type="button" onclick="answer(0)">
+      ${safe(question.option_a || "Option A")}
+    </button>
+    <button type="button" onclick="answer(1)">
+      ${safe(question.option_b || "Option B")}
+    </button>
+  `;
 
   $("feedback").textContent =
     "Choose an option. Keep the dares fun, safe, and respectful.";
@@ -1041,9 +1006,14 @@ function showQuestion() {
   next.onclick = nextQuestion;
 }
 
+/* SAVE ANSWERS AND SCORES */
 async function answer(choice) {
+  if (answerBusy) return;
+
   const question = questions[questionIndex];
   if (!question) return;
+
+  answerBusy = true;
 
   document.querySelectorAll("#options button").forEach(button => {
     button.disabled = true;
@@ -1054,11 +1024,13 @@ async function answer(choice) {
     : (question.option_b || "Option B");
 
   score++;
-  $("feedback").textContent = You chose: ${response}. +1 point for playing!;
+
+  $("feedback").textContent =
+    You chose: ${response}. +1 point for playing!;
 
   try {
     if (room && question.id) {
-      const { error } = await db.from("game_answers").insert({
+      const {error} = await db.from("game_answers").insert({
         room_id:room.id,
         question_id:question.id,
         user_id:user.id,
@@ -1066,37 +1038,46 @@ async function answer(choice) {
         points:1
       });
 
-      if (error) console.warn("Answer wasn't saved:", error.message);
+      if (error) console.warn("Answer saving:",error.message);
     }
 
     if (room) {
-      const { data:member, error } = await db.from("game_room_members")
+      const {data:member,error} = await db.from("game_room_members")
         .select("score")
-        .eq("room_id", room.id)
-        .eq("user_id", user.id)
+        .eq("room_id",room.id)
+        .eq("user_id",user.id)
         .maybeSingle();
 
-      if (!error && member) {
-        const { error:updateError } = await db.from("game_room_members")
-          .update({ score:(Number(member.score) || 0) + 1 })
-          .eq("room_id", room.id)
-          .eq("user_id", user.id);
+      if (error) throw error;
 
-        if (updateError) console.warn("Score wasn't updated:", updateError.message);
+      if (member) {
+        const {error:updateError} = await db.from("game_room_members")
+          .update({
+            score:(Number(member.score) || 0) + 1
+          })
+          .eq("room_id",room.id)
+          .eq("user_id",user.id);
+
+        if (updateError) throw updateError;
       }
     }
+
   } catch (error) {
-    console.warn("Answer saving:", error);
+    console.warn("Score saving:",error);
+    notify("Your answer was recorded locally, but the score may not have saved.");
   }
+
+  answerBusy = false;
 
   const next = $("next");
   next.classList.remove("hidden");
 
-  if (questionIndex === questions.length - 1) {
+  if (questionIndex === questions.length-1) {
     next.textContent = "See results →";
   }
 }
 
+/* NEXT QUESTION */
 function nextQuestion() {
   questionIndex++;
 
@@ -1105,9 +1086,11 @@ function nextQuestion() {
     return;
   }
 
+  answerBusy = false;
   showQuestion();
 }
 
+/* GAME RESULTS */
 async function finishGame() {
   $("progress").textContent = "ROUND COMPLETE";
   $("question").textContent = You earned ${score} points! 🎉;
@@ -1119,74 +1102,90 @@ async function finishGame() {
   next.textContent = "Play again ↻";
   next.onclick = () => play(gameType);
 
+  answerBusy = false;
+
   await loadLeaderboard();
   await loadCounts();
 }
 
 function closeGame() {
   $("gamebox").classList.add("hidden");
+  answerBusy = false;
 }
 
-/* Initialise the website once the page has loaded. */
+/* INITIALISE WEBSITE */
 async function init() {
   $("year").textContent = new Date().getFullYear();
 
-  $("authButton").addEventListener("click", () => {
+  $("authButton").addEventListener("click",() => {
     if (user) {
-      $("profile").scrollIntoView({ behavior:"smooth" });
+      $("profile").scrollIntoView({behavior:"smooth",block:"center"});
     } else {
       showAuth();
     }
   });
 
-  $("authForm").addEventListener("submit", submitAuth);
-  $("switchMode").addEventListener("click", toggleAuthMode);
-  $("cancelAuth").addEventListener("click", hideAuth);
+  $("authForm").addEventListener("submit",submitAuth);
+  $("switchMode").addEventListener("click",toggleAuthMode);
+  $("cancelAuth").addEventListener("click",hideAuth);
 
-  $("joinCode").addEventListener("input", function() {
-    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  $("joinCode").addEventListener("input",function() {
+    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
   });
 
-  window.addEventListener("error", function(event) {
-    console.error("Page error:", event.message);
-    notify("A website error occurred. Refresh the page and try again.");
+  window.addEventListener("error",event => {
+    console.error("Page error:",event.message);
+    notify("A website error occurred. Refresh and try again.");
   });
 
-  window.addEventListener("unhandledrejection", function(event) {
-    console.error("Background error:", event.reason);
+  window.addEventListener("unhandledrejection",event => {
+    console.error("Background error:",event.reason);
   });
 
   if (!window.supabase?.createClient) {
-    notify("Supabase failed to load. Check your internet connection and refresh.");
+    notify("Supabase failed to load. Check your internet connection.");
     return;
   }
 
   try {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    db.auth.onAuthStateChange((event, session) => {
+    /* Listen for login and logout changes. */
+    db.auth.onAuthStateChange((event,session) => {
       if (event === "SIGNED_OUT") {
         user = null;
         profile = null;
         room = null;
+
         updateAuthButton();
         $("profile").textContent = "Sign in to create your profile.";
         $("leaderboard").textContent = "Sign in to see scores.";
+        $("currentRoom").innerHTML = "";
+        $("createdRoom").innerHTML = "";
       }
 
       if (event === "SIGNED_IN" && session?.user) {
         user = session.user;
+
+        if (!authListenerReady) return;
+
         setTimeout(() => {
           afterLogin().catch(error => {
-            console.error("Login setup:", error);
-            notify("Signed in, but some profile information could not load.");
+            console.error("Login setup:",error);
+            notify("Signed in, but profile information could not load.");
           });
-        }, 0);
+        },0);
       }
     });
 
-    const { data, error } = await db.auth.getSession();
+    const {data,error} = await db.auth.getSession();
+
     if (error) throw error;
+
+    authListenerReady = true;
 
     if (data.session?.user) {
       user = data.session.user;
@@ -1195,18 +1194,20 @@ async function init() {
       updateAuthButton();
       await loadCounts();
     }
+
   } catch (error) {
-    console.error("App initialization:", error);
+    console.error("App initialization:",error);
     updateAuthButton();
     notify("Connection issue: " + (error.message || "Unable to connect to Supabase."));
   }
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded",init);
 } else {
   init();
 }
 </script>
+
 </body>
 </html>
