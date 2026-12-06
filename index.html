@@ -2,1212 +2,1094 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#151027">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>We Outsideee | Friendship Arena</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg:#100c20;
-  --panel:#1c1632;
-  --panel2:#28203f;
-  --purple:#b49aff;
-  --pink:#ff78bc;
-  --cyan:#72e7f5;
-  --text:#fffaff;
-  --muted:#bcb3d1;
-  --line:#403451;
+  --bg:#100d1d;
+  --panel:#1c1730;
+  --panel2:#27203e;
+  --pink:#ff4fa3;
+  --cyan:#43e5e5;
+  --purple:#9b79ff;
+  --text:#fff;
+  --muted:#b9b2ca;
+  --border:#40365b;
+  --green:#70e6a2;
+  --danger:#ff7777;
 }
-* { box-sizing:border-box; }
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
-  background:radial-gradient(ellipse at top left,#302052,var(--bg) 48%);
-  color:var(--text);
-  font-family:system-ui,-apple-system,sans-serif;
   min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left,#35205b 0,transparent 35%),
+    radial-gradient(circle at bottom right,#153d51 0,transparent 30%),
+    var(--bg);
 }
-button,input,select { font:inherit; }
-button {
-  cursor:pointer;
-  border:0;
-  border-radius:12px;
-  padding:11px 15px;
-  font-weight:750;
-  background:linear-gradient(120deg,var(--purple),#e1c5ff);
-  color:#211331;
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--border);
 }
-button:hover { filter:brightness(1.08); }
-button:disabled { opacity:.5;cursor:not-allowed; }
-.secondary {
-  background:var(--panel2);
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--pink)}
+.header-user{color:var(--muted);font-size:13px}
+main{width:min(1050px,92%);margin:35px auto 70px}
+.hero{text-align:center;padding:25px 10px 35px}
+.hero h1{font-size:clamp(34px,7vw,62px);margin:8px 0}
+.hero h1 span{color:var(--pink)}
+.hero p{color:var(--muted);line-height:1.6}
+.tag{
+  display:inline-block;
+  color:var(--cyan);
+  border:1px solid #287b83;
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.panel{
+  background:rgba(28,23,48,.94);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 15px 40px #0003;
+}
+h2{margin-top:0}
+h3{margin-bottom:8px}
+.muted{color:var(--muted);line-height:1.5}
+.small{font-size:12px;color:var(--muted)}
+input,select{
+  width:100%;
+  background:#120f20;
   color:white;
-  border:1px solid var(--line);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  margin:7px 0 13px;
+  outline:none;
 }
-.wrap { max-width:1080px;width:calc(100% - 28px);margin:auto; }
-header {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:20px 0;border-bottom:1px solid var(--line);
+input:focus,select:focus{border-color:var(--cyan)}
+label{font-size:13px;color:var(--muted)}
+button{
+  border:0;
+  border-radius:11px;
+  padding:13px 18px;
+  font-weight:800;
+  color:#160f25;
+  background:linear-gradient(100deg,var(--pink),#ff8ac1);
+  transition:.2s;
 }
-.brand { display:flex;align-items:center;gap:11px; }
-.logo {
-  width:43px;height:43px;display:grid;place-items:center;
-  border-radius:14px;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  font-size:24px;color:#20112f;
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
 }
-h1,h2,h3,p { margin-top:0; }
-h1 { font-size:19px;margin-bottom:2px; }
-.brand small { color:var(--muted);letter-spacing:2px;font-size:10px; }
-header button { font-size:12px;padding:10px; }
-.hero { padding:48px 0 26px; }
-.eyebrow {
-  color:var(--cyan);letter-spacing:2px;text-transform:uppercase;
-  font-size:11px;font-weight:800;
+button.cyan{
+  color:#071c25;
+  background:linear-gradient(100deg,var(--cyan),#83ffff);
 }
-.hero h2 {
-  font-size:clamp(38px,7vw,68px);letter-spacing:-2px;
-  line-height:1.02;margin:14px 0;
+button.danger{background:#542b3b;color:#fff}
+button.full{width:100%;margin-top:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1;min-width:120px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
-.gradient {
-  background:linear-gradient(90deg,var(--purple),var(--pink),var(--cyan));
-  background-clip:text;-webkit-background-clip:text;color:transparent;
+.game-card{
+  text-align:left;
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:15px;
+  min-height:125px;
 }
-.hero p { color:var(--muted);max-width:600px;line-height:1.7; }
-.actions { display:flex;gap:9px;flex-wrap:wrap;margin-top:20px; }
-.stats,.games,.columns { display:grid;gap:13px; }
-.stats { grid-template-columns:repeat(3,1fr);margin:16px 0 36px; }
-.stat,.panel,.game {
-  border:1px solid var(--line);background:#1b1530ef;
-  border-radius:19px;padding:17px;
+.game-card strong{display:block;font-size:16px;margin-bottom:9px}
+.game-card span{font-size:12px;color:var(--muted);line-height:1.5}
+.game-card.selected{border:2px solid var(--pink);background:#392344}
+.hidden{display:none!important}
+.status{padding:12px;border-radius:10px;margin:12px 0;font-size:13px}
+.status.error{background:#512d3b;color:#ffc1c1}
+.status.success{background:#183e35;color:#a7ffd0}
+.status.info{background:#26334d;color:#c8e0ff}
+.question{
+  font-size:clamp(21px,4vw,30px);
+  line-height:1.4;
+  font-weight:800;
+  margin:20px 0;
 }
-.stat strong { display:block;font-size:24px; }
-.stat span { font-size:12px;color:var(--muted); }
-section { margin:35px 0; }
-.heading { margin-bottom:16px; }
-.heading h3,.panel h3 { font-size:23px;margin-bottom:5px; }
-.heading p,.muted { font-size:13px;color:var(--muted);line-height:1.55; }
-.games { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.game {
-  min-height:205px;display:flex;flex-direction:column;
-  align-items:flex-start;background:linear-gradient(145deg,#29203f,#19132c);
+.answer-list{display:grid;gap:10px}
+.answer-list button{
+  text-align:left;
+  color:white;
+  background:#302746;
+  border:1px solid var(--border);
 }
-.game .emoji { font-size:27px;margin-bottom:10px; }
-.game h3 { font-size:17px;margin-bottom:7px; }
-.game p { font-size:13px;line-height:1.5;color:var(--muted);flex:1; }
-.game button { font-size:12px; }
-.columns { grid-template-columns:1fr 1fr; }
-.field { display:flex;flex-direction:column;gap:7px;margin:13px 0; }
-.field label { font-size:12px;color:var(--muted); }
-input,select {
-  width:100%;padding:12px;background:#100c20;color:white;
-  border:1px solid var(--line);border-radius:11px;
+.answer-list button:hover{border-color:var(--cyan)}
+.room-code{
+  font-size:30px;
+  color:var(--cyan);
+  font-weight:900;
+  letter-spacing:5px;
+  text-align:center;
+  padding:15px;
 }
-.panel>button { margin-top:5px; }
-#message {
-  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
-  background:#f3eaff;color:#211331;padding:12px 17px;
-  border-radius:12px;font-size:13px;font-weight:700;
-  display:none;z-index:20;width:max-content;max-width:90%;
-  box-shadow:0 8px 30px #0008;overflow-wrap:anywhere;
+.member{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
 }
-#auth { max-width:480px;margin:28px auto;scroll-margin-top:20px; }
-#auth.hidden,.hidden { display:none!important; }
-#auth .panel { padding:22px; }
-#auth button { margin:5px 5px 0 0; }
-.listrow {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:12px;background:#ffffff08;
-  border:1px solid var(--line);border-radius:12px;
-  margin:8px 0;overflow-wrap:anywhere;
-}
-.small { font-size:12px;color:var(--muted); }
-#gamebox {
-  position:fixed;inset:0;background:#080511ef;z-index:15;
-  display:grid;place-items:center;padding:14px;
-}
-#gamebox.hidden { display:none; }
-.game-modal {
-  width:min(550px,100%);max-height:90vh;overflow:auto;
-  background:#1b1530;border:1px solid var(--line);
-  border-radius:20px;padding:22px;
-}
-.game-modal h2 { font-size:25px; }
-#question { font-size:23px;line-height:1.35;font-weight:800;margin:22px 0; }
-#options { display:grid;gap:10px; }
-#options button {
-  text-align:left;background:var(--panel2);color:white;
-  border:1px solid var(--line);
-}
-footer {
-  border-top:1px solid var(--line);padding:24px 0;
-  color:var(--muted);font-size:12px;
-}
-@media(max-width:700px) {
-  .games { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .columns { grid-template-columns:1fr; }
-  .hero { padding-top:32px; }
-}
-@media(max-width:430px) {
-  .games { gap:8px; }
-  .game { padding:12px;min-height:220px; }
-  .game h3 { font-size:15px; }
-  .game p { font-size:12px; }
-  .stats { gap:7px; }
-  .stat { padding:11px; }
-  .stat strong { font-size:20px; }
-  .hero h2 { font-size:42px; }
+.member:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:600px){
+  header{padding:17px 5%}
+  .logo{font-size:18px}
+  main{margin-top:20px}
+  .panel{padding:18px}
+  .grid{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
 
 <header>
-  <div class="brand">
-    <div class="logo">✦</div>
-    <div>
-      <h1>We Outsideee</h1>
-      <small>FRIENDSHIP ARENA</small>
-    </div>
-  </div>
-  <button id="authButton" type="button">Sign in</button>
+  <div class="logo">WE <span>OUTSIDEEE</span> ✦</div>
+  <div class="header-user" id="headerUser">Friendship Arena</div>
 </header>
 
-<main id="main">
+<main>
+  <section class="hero">
+    <div class="tag">YOUR SQUAD. YOUR RULES.</div>
+    <h1>Friendship <span>Arena</span></h1>
+    <p>Laugh louder. Compete harder. Find out who really knows who.<br>
+    Gather your squad and let the games begin.</p>
+  </section>
 
-<section class="hero">
-  <div class="eyebrow">✦ YOUR SQUAD. YOUR CHAOS.</div>
-  <h2>Friendship is a<br><span class="gradient">competitive sport.</span></h2>
-  <p>Find out who knows you best, expose the group chat secrets, and turn an ordinary hangout into legendary memories.</p>
-  <div class="actions">
-    <button type="button" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Explore games ↓</button>
-    <button type="button" class="secondary" onclick="document.querySelector('#rooms').scrollIntoView({behavior:'smooth'})">Create a room +</button>
-  </div>
-</section>
+  <div id="message" class="hidden"></div>
 
-<div class="stats">
-  <div class="stat"><strong>06</strong><span>ways to cause chaos</span></div>
-  <div class="stat"><strong id="roomCount">—</strong><span>active rooms</span></div>
-  <div class="stat"><strong id="playerCount">—</strong><span>registered players</span></div>
-</div>
+  <!-- AUTHENTICATION -->
+  <section class="panel" id="authPanel">
+    <h2>Welcome to the squad 👋</h2>
+    <p class="muted">Sign in or create an account to enter the arena.</p>
 
-<section id="games">
-  <div class="heading">
-    <h3>Pick your poison 🎲</h3>
-    <p>Choose a game and get the squad involved.</p>
-  </div>
-  <div class="games">
-    <article class="game"><div class="emoji">🧠</div><h3>Who Knows Me Best?</h3><p>Test how well your friends actually know you.</p><button type="button" onclick="play('who_knows_me_best')">Play now →</button></article>
-    <article class="game"><div class="emoji">⚖️</div><h3>Would You Rather</h3><p>Two choices. One questionable personality.</p><button type="button" onclick="play('would_you_rather')">Play now →</button></article>
-    <article class="game"><div class="emoji">🫣</div><h3>Truth or Dare</h3><p>Be honest or do something memorable.</p><button type="button" onclick="play('truth_or_dare')">Play now →</button></article>
-    <article class="game"><div class="emoji">🙋</div><h3>Never Have I Ever</h3><p>Find out who has been living a double life.</p><button type="button" onclick="play('never_have_i_ever')">Play now →</button></article>
-    <article class="game"><div class="emoji">💞</div><h3>Friendship Quiz</h3><p>Questions that put your friendship to the test.</p><button type="button" onclick="play('friendship_quiz')">Play now →</button></article>
-    <article class="game"><div class="emoji">🌪️</div><h3>Random Chaos</h3><p>Random prompts for the most unserious friend.</p><button type="button" onclick="play('random_chaos')">Play now →</button></article>
-  </div>
-</section>
+    <label for="username">Username (for new accounts)</label>
+    <input id="username" placeholder="Your squad name" autocomplete="nickname">
 
-<section id="rooms">
-  <div class="heading">
-    <h3>Squad lobby 🛋️</h3>
-    <p>Create a shared room or join your friend's room using a code.</p>
-  </div>
-  <div class="columns">
-    <div class="panel">
-      <h3>Create a room</h3>
-      <p class="muted">Sign in first to create a room and share its code.</p>
-      <div class="field"><label for="roomName">Room name</label><input id="roomName" placeholder="Friday Night Chaos" maxlength="40"></div>
-      <div class="field">
-        <label for="roomGame">Game</label>
-        <select id="roomGame">
-          <option value="who_knows_me_best">Who Knows Me Best?</option>
-          <option value="would_you_rather">Would You Rather</option>
-          <option value="truth_or_dare">Truth or Dare</option>
-          <option value="never_have_i_ever">Never Have I Ever</option>
-          <option value="friendship_quiz">Friendship Quiz</option>
-          <option value="random_chaos">Random Chaos</option>
-        </select>
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+
+    <div class="actions">
+      <button id="signupBtn">Create account</button>
+      <button id="loginBtn" class="secondary">Sign in</button>
+    </div>
+    <p class="small">If email confirmation is enabled in Supabase, confirm your email before signing in.</p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+    <section class="panel">
+      <h2>What's the move? 🎮</h2>
+      <p class="muted">Create a room for your friends or join a room using its code.</p>
+
+      <label for="roomName">Room name</label>
+      <input id="roomName" placeholder="Friday Night Chaos">
+
+      <label for="gameSelect">Choose a game</label>
+      <select id="gameSelect">
+        <option value="who_knows_me_best">Who Knows Me Best?</option>
+        <option value="would_you_rather">Would You Rather</option>
+        <option value="truth_or_dare">Truth or Dare</option>
+        <option value="never_have_i_ever">Never Have I Ever</option>
+        <option value="friendship_quiz">Friendship Quiz</option>
+        <option value="random_chaos">Random Chaos</option>
+      </select>
+
+      <button id="createRoomBtn" class="full">＋ Create a room</button>
+
+      <hr>
+
+      <h3>Joining an existing squad?</h3>
+      <label for="joinCode">Enter room code</label>
+      <input id="joinCode" placeholder="e.g. A7K92Q" maxlength="6" style="text-transform:uppercase">
+      <button id="joinRoomBtn" class="cyan full">Join the squad</button>
+    </section>
+
+    <section class="panel">
+      <h2>Choose your chaos 🔥</h2>
+      <p class="muted">Six ways to test your friendship.</p>
+      <div class="grid" id="gameCards">
+        <button class="game-card" data-game="who_knows_me_best">
+          <strong>🧠 Who Knows Me Best?</strong>
+          <span>Find out who actually pays attention.</span>
+        </button>
+        <button class="game-card" data-game="would_you_rather">
+          <strong>⚖️ Would You Rather</strong>
+          <span>Two choices. No easy answers.</span>
+        </button>
+        <button class="game-card" data-game="truth_or_dare">
+          <strong>🎯 Truth or Dare</strong>
+          <span>Be honest or take the challenge.</span>
+        </button>
+        <button class="game-card" data-game="never_have_i_ever">
+          <strong>🙈 Never Have I Ever</strong>
+          <span>Let's expose some stories.</span>
+        </button>
+        <button class="game-card" data-game="friendship_quiz">
+          <strong>💜 Friendship Quiz</strong>
+          <span>How well do you know your people?</span>
+        </button>
+        <button class="game-card" data-game="random_chaos">
+          <strong>🌪️ Random Chaos</strong>
+          <span>Unexpected questions and challenges.</span>
+        </button>
       </div>
-      <button type="button" onclick="createRoom()">Create room</button>
-      <div id="createdRoom"></div>
-    </div>
-    <div class="panel">
-      <h3>Join a room</h3>
-      <p class="muted">Enter the code your friend shared.</p>
-      <div class="field"><label for="joinCode">Room code</label><input id="joinCode" placeholder="ABC123" maxlength="8" style="text-transform:uppercase"></div>
-      <button type="button" class="secondary" onclick="joinRoom()">Join the squad →</button>
-      <div id="currentRoom"></div>
-    </div>
-  </div>
-</section>
+    </section>
+  </section>
 
-<section>
-  <div class="columns">
-    <div class="panel">
-      <h3>Your player profile 👤</h3>
-      <div id="profile" class="muted">Sign in to create your profile.</div>
+  <!-- ROOM -->
+  <section id="roomPanel" class="panel hidden">
+    <div class="tag">SQUAD LOBBY</div>
+    <h2 id="roomTitle">Your room</h2>
+    <p class="muted">Share this code with your friends so they can join.</p>
+    <div class="room-code" id="roomCode">------</div>
+    <div class="actions">
+      <button id="copyCodeBtn" class="secondary">Copy room code</button>
+      <button id="refreshRoomBtn" class="secondary">Refresh squad</button>
     </div>
-    <div class="panel">
-      <h3>Leaderboard 🏆</h3>
-      <div id="leaderboard" class="muted">Sign in to see scores.</div>
-    </div>
-  </div>
-</section>
+    <hr>
+    <h3>Squad members</h3>
+    <div id="membersList"><p class="muted">Loading members...</p></div>
+    <hr>
+    <p class="muted">Selected game: <strong id="roomGameName"></strong></p>
+    <button id="startGameBtn" class="full">Start playing ▶️</button>
+    <button id="leaveRoomBtn" class="secondary full">Leave room</button>
+  </section>
 
+  <!-- GAME -->
+  <section id="gamePanel" class="panel hidden">
+    <div class="tag">GAME ON</div>
+    <h2 id="gameTitle">Let's play!</h2>
+    <p class="muted" id="questionCount">Question 1</p>
+    <div class="question" id="questionText">Loading question...</div>
+    <div class="answer-list" id="answerList"></div>
+    <div id="answerFeedback" class="muted"></div>
+    <button id="nextQuestionBtn" class="cyan full hidden">Next question →</button>
+    <button id="backToRoomBtn" class="secondary full">Back to room</button>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboardPanel" class="panel hidden">
+    <h2>🏆 Squad leaderboard</h2>
+    <div id="leaderboardList"></div>
+    <button id="leaderboardRefreshBtn" class="secondary full">Refresh leaderboard</button>
+  </section>
+
+  <section id="signedInPanel" class="hidden" style="text-align:center;margin-bottom:25px">
+    <button id="logoutBtn" class="danger">Sign out</button>
+  </section>
 </main>
 
-<section id="auth" class="hidden" aria-labelledby="authTitle">
-  <div class="panel">
-    <h3 id="authTitle">Welcome back 👋</h3>
-    <p class="muted" id="authDescription">Sign in to enter the arena.</p>
-    <form id="authForm">
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
-      </div>
-      <div id="signupFields" class="hidden">
-        <div class="field">
-          <label for="displayName">Display name</label>
-          <input id="displayName" maxlength="30" placeholder="Your name" autocomplete="nickname">
-        </div>
-        <div class="field">
-          <label for="username">Username</label>
-          <input id="username" maxlength="20" placeholder="chaoscaptain" autocomplete="username">
-        </div>
-      </div>
-      <button id="authSubmit" type="submit">Sign in</button>
-      <button class="secondary" type="button" id="switchMode">Create an account</button>
-      <button class="secondary" type="button" id="cancelAuth">Cancel</button>
-    </form>
-  </div>
-</section>
-
-<footer>
-  © <span id="year"></span> We Outsideee · Friendship Arena · Made for the group chat that never sleeps ✦
-</footer>
-</div>
-
-<div id="gamebox" class="hidden">
-  <div class="game-modal">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-      <div><div class="eyebrow">GAME ON</div><h2 id="gameTitle">Friendship game</h2></div>
-      <button class="secondary" type="button" onclick="closeGame()">✕</button>
-    </div>
-    <div id="progress" class="small"></div>
-    <div id="question">Loading…</div>
-    <div id="options"></div>
-    <p id="feedback" class="muted"></p>
-    <button id="next" class="hidden" type="button" onclick="nextQuestion()">Next question →</button>
-  </div>
-</div>
-
-<div id="message" role="status" aria-live="polite"></div>
+<footer>WE OUTSIDEEE ✦ Friendship Arena</footer>
 
 <script>
 "use strict";
 
-/* SUPABASE CONNECTION */
+/* ------------------------------------------------
+   SUPABASE CONNECTION
+------------------------------------------------- */
+
 const SUPABASE_URL = "https://scacatgawfnwjizhqbyb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_efXxXreBvkuFOZdVh38BMA_DrRYjKzf";
 
-let db = null;
-let user = null;
-let profile = null;
-let room = null;
-let gameType = null;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ------------------------------------------------
+   APP STATE
+------------------------------------------------- */
+
+let currentUser = null;
+let currentProfile = null;
+let currentRoom = null;
+let currentGame = "who_knows_me_best";
 let questions = [];
 let questionIndex = 0;
-let score = 0;
-let signupMode = false;
-let messageTimer = null;
-let authBusy = false;
 let answerBusy = false;
-let authListenerReady = false;
+let answered = false;
 
-const titles = {
-  who_knows_me_best:"Who Knows Me Best?",
-  would_you_rather:"Would You Rather",
-  truth_or_dare:"Truth or Dare",
-  never_have_i_ever:"Never Have I Ever",
-  friendship_quiz:"Friendship Quiz",
-  random_chaos:"Random Chaos"
+const $ = id => document.getElementById(id);
+
+const gameNames = {
+  who_knows_me_best: "Who Knows Me Best?",
+  would_you_rather: "Would You Rather",
+  truth_or_dare: "Truth or Dare",
+  never_have_i_ever: "Never Have I Ever",
+  friendship_quiz: "Friendship Quiz",
+  random_chaos: "Random Chaos"
 };
 
-const prompts = {
-  who_knows_me_best:[
-    ["What would I choose for a perfect day?","A chill day at home","An unplanned adventure"],
-    ["What is most likely to make me laugh?","Dry sarcasm","Ridiculous memes"],
-    ["What would I do with unexpected money?","Save or invest it","Treat myself and the squad"]
+const databaseGameTypes = {
+  who_knows_me_best: "who_knows_me",
+  would_you_rather: "would_you_rather",
+  truth_or_dare: "truth_or_dare",
+  never_have_i_ever: "never_have_i_ever",
+  friendship_quiz: "friendship_quiz",
+  random_chaos: "random_chaos"
+};
+
+/* ------------------------------------------------
+   BUILT-IN QUESTIONS
+------------------------------------------------- */
+
+const fallbackQuestions = {
+  who_knows_me_best: [
+    {question:"What would I choose for a perfect weekend?",a:"Staying indoors",b:"Going out",c:"Travelling",d:"Sleeping"},
+    {question:"What matters most to me in a friendship?",a:"Loyalty",b:"Money",c:"Popularity",d:"Competition"},
+    {question:"What is my biggest weakness?",a:"Food",b:"Sleep",c:"Shopping",d:"Overthinking"}
   ],
-  would_you_rather:[
-    ["Read minds or see 10 minutes into the future?","Read minds","See the future"],
-    ["Unlimited free food or unlimited free travel?","Free food","Free travel"],
-    ["Be famous online or quietly wealthy?","Famous online","Quietly wealthy"],
-    ["Always be 10 minutes late or 20 minutes early?","10 minutes late","20 minutes early"]
+  would_you_rather: [
+    {question:"Would you rather travel around the world or own your dream house?",a:"Travel the world",b:"Own my dream house"},
+    {question:"Would you rather be famous or extremely wealthy but unknown?",a:"Famous",b:"Wealthy but unknown"},
+    {question:"Would you rather never use social media again or never watch movies again?",a:"No social media",b:"No movies"}
   ],
-  truth_or_dare:[
-    ["TRUTH: What was your first impression of someone here?","Tell the truth","Pass this one"],
-    ["DARE: Give someone a dramatic compliment.","Do the dare","Pass this one"],
-    ["TRUTH: What is a harmless secret talent you have?","Share it","Pass this one"],
-    ["DARE: Do your best impression of someone famous.","Do the dare","Pass this one"]
+  truth_or_dare: [
+    {question:"TRUTH: What is the most embarrassing thing you've done?",a:"Answer honestly",b:"Pass"},
+    {question:"DARE: Do your best celebrity impression.",a:"I did it!",b:"Pass"},
+    {question:"TRUTH: Who in this squad makes you laugh the most?",a:"Answer honestly",b:"Pass"}
   ],
-  never_have_i_ever:[
-    ["Never have I ever sent a message to the wrong chat.","Guilty 🙈","Never me"],
-    ["Never have I ever pretended to be asleep to avoid a call.","Guilty 😅","Not me"],
-    ["Never have I ever laughed at a serious moment.","Absolutely","I have self-control"],
-    ["Never have I ever stalked a profile before meeting someone.","Caught me","No comment"]
+  never_have_i_ever: [
+    {question:"Never have I ever pretended to be busy to avoid someone.",a:"I have",b:"I have never"},
+    {question:"Never have I ever laughed at the wrong moment.",a:"I have",b:"I have never"},
+    {question:"Never have I ever forgotten someone's birthday.",a:"I have",b:"I have never"}
   ],
-  friendship_quiz:[
-    ["What matters most in a friendship?","Honesty","Showing up"],
-    ["How should friends handle disagreements?","Talk directly","Take time, then talk"],
-    ["Which squad plan sounds best?","Planned day out","Spontaneous adventure"],
-    ["What makes a friendship last?","Trust and respect","Shared memories"]
+  friendship_quiz: [
+    {question:"What makes a friendship last?",a:"Trust",b:"Honesty",c:"Communication",d:"All of these"},
+    {question:"What's the best way to solve a disagreement?",a:"Talk it out",b:"Ignore it",c:"Argue louder",d:"Block everyone"},
+    {question:"What is the most important quality in a friend?",a:"Loyalty",b:"Humour",c:"Kindness",d:"All of these"}
   ],
-  random_chaos:[
-    ["Everyone point to the person most likely to become famous.","Point and explain","I'm staying out of this"],
-    ["Give the group a five-second motivational speech.","Let's gooo!","Pass the microphone"],
-    ["Describe your mood using a movie title.","Give your title","Skip this one"],
-    ["Who would survive longest on a deserted island?","Vote and explain","No comment"]
+  random_chaos: [
+    {question:"Everyone: describe the person on your left in three words.",a:"Done!",b:"Pass"},
+    {question:"Who in this squad would survive longest on a deserted island?",a:"Choose someone",b:"Pass"},
+    {question:"Give someone in the squad a new nickname.",a:"Done!",b:"Pass"},
+    {question:"What is one thing you would never post online?",a:"Answer",b:"Pass"}
   ]
 };
 
-/* HELPERS */
-function $(id) {
-  return document.getElementById(id);
-}
+/* ------------------------------------------------
+   HELPERS
+------------------------------------------------- */
 
-function notify(message) {
+function showMessage(message, type="info") {
   const el = $("message");
-  if (!el) return;
-
-  el.textContent = String(message || "Something went wrong.");
-  el.style.display = "block";
-
-  clearTimeout(messageTimer);
-  messageTimer = setTimeout(() => {
-    el.style.display = "none";
-  }, 5000);
+  el.textContent = message;
+  el.className = "status " + type;
+  el.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function safe(value) {
+function clearMessage() {
+  $("message").classList.add("hidden");
+}
+
+function showSection(id) {
+  ["authPanel","dashboard","roomPanel","gamePanel","leaderboardPanel","signedInPanel"]
+    .forEach(section => $(section).classList.add("hidden"));
+
+  if (id) $(id).classList.remove("hidden");
+}
+
+function cleanUsername(value) {
+  return String(value || "").trim().slice(0,24);
+}
+
+function randomCode() {
+  return Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
-    "'":"&#39;"
+    "'":"&#039;"
   })[char]);
 }
 
-function requireDatabase() {
-  if (!db) {
-    notify("Database unavailable. Check your internet connection and refresh.");
-    return false;
-  }
-  return true;
+function currentUsername() {
+  return currentProfile?.display_name ||
+         currentProfile?.username ||
+         currentUser?.email?.split("@")[0] ||
+         "Player";
 }
 
-function getPlayerName() {
-  return profile?.display_name ||
-    user?.user_metadata?.display_name ||
-    user?.email?.split("@")[0] ||
-    "Player";
+function setSignedInUI() {
+  $("headerUser").textContent = currentUser ? currentUsername() : "Friendship Arena";
+  $("signedInPanel").classList.toggle("hidden", !currentUser);
 }
 
-function generateCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return Array.from({length:6}, () =>
-    chars[Math.floor(Math.random() * chars.length)]
-  ).join("");
-}
+/* ------------------------------------------------
+   AUTHENTICATION
+------------------------------------------------- */
 
-/* AUTHENTICATION PANEL */
-function showAuth() {
-  const section = $("auth");
+async function signUp() {
+  clearMessage();
 
-  section.classList.remove("hidden");
-  section.scrollIntoView({behavior:"smooth",block:"start"});
+  const username = cleanUsername($("username").value);
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-  setTimeout(() => {
-    if (!user) $("email").focus({preventScroll:true});
-  }, 350);
-}
-
-function hideAuth() {
-  $("auth").classList.add("hidden");
-}
-
-function toggleAuthMode() {
-  signupMode = !signupMode;
-
-  $("signupFields").classList.toggle("hidden", !signupMode);
-  $("authTitle").textContent = signupMode ? "Join the squad ✨" : "Welcome back 👋";
-
-  $("authDescription").textContent = signupMode
-    ? "Create your player account."
-    : "Sign in to enter the arena.";
-
-  $("authSubmit").textContent = signupMode ? "Create account" : "Sign in";
-
-  $("switchMode").textContent = signupMode
-    ? "I already have an account"
-    : "Create an account";
-
-  $("password").autocomplete = signupMode
-    ? "new-password"
-    : "current-password";
-}
-
-function updateAuthButton() {
-  $("authButton").textContent = user
-    ? (profile?.display_name || user.email?.split("@")[0] || "My profile")
-    : "Sign in";
-}
-
-/* SAVE AND LOAD PROFILE */
-async function saveProfile(display, username) {
-  if (!user || !db) return;
-
-  const {error} = await db.from("game_profiles").upsert({
-    user_id:user.id,
-    display_name:display,
-    username:username
-  }, {onConflict:"user_id"});
-
-  if (error) throw error;
-}
-
-async function loadProfile() {
-  if (!user || !db) return;
-
-  const {data,error} = await db
-    .from("game_profiles")
-    .select("*")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.warn("Profile loading:",error.message);
+  if (!username || !email || !password) {
+    showMessage("Enter a username, email and password.", "error");
+    return;
   }
 
-  profile = data || {
-    display_name:user.user_metadata?.display_name || user.email?.split("@")[0] || "Player",
-    username:user.user_metadata?.username || user.email?.split("@")[0] || "player"
-  };
+  if (password.length < 6) {
+    showMessage("Your password must be at least 6 characters.", "error");
+    return;
+  }
 
-  $("profile").innerHTML = `
-    <div class="listrow">
-      <div>
-        <strong>${safe(profile.display_name)}</strong>
-        <div class="small">@${safe(profile.username)}</div>
-      </div>
-      <button class="secondary" type="button" onclick="editProfile()">Edit</button>
-    </div>
-    <p class="small">Signed in as ${safe(user.email)}</p>
-    <button class="secondary" type="button" onclick="signOut()">Sign out</button>
-  `;
-
-  updateAuthButton();
-}
-
-async function editProfile() {
-  if (!user) return showAuth();
-
-  const display = prompt("Display name:",profile?.display_name || "");
-  if (display === null) return;
-
-  const username = prompt("Username:",profile?.username || "");
-  if (username === null) return;
-
-  const clean = username.trim().toLowerCase()
-    .replace(/[^a-z0-9_]/g,"")
-    .slice(0,20);
-
-  if (!clean) return notify("Enter a valid username.");
+  $("signupBtn").disabled = true;
 
   try {
-    await saveProfile(display.trim() || clean,clean);
-    await loadProfile();
-    await loadLeaderboard();
-    notify("Profile updated.");
-  } catch (error) {
-    notify(error.message || "Could not update profile.");
+    const {data,error} = await db.auth.signUp({
+      email,
+      password,
+      options:{data:{username,display_name:username}}
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.user;
+      await loadProfile();
+      showDashboard();
+      showMessage("Your account has been created. Welcome to the squad!", "success");
+    } else {
+      showMessage("Account created! Check your email to confirm your account, then sign in.", "success");
+    }
+  } catch(error) {
+    showMessage(error.message || "Could not create your account.", "error");
+  } finally {
+    $("signupBtn").disabled = false;
   }
 }
 
-/* LOGIN AND REGISTRATION */
-async function submitAuth(event) {
-  event.preventDefault();
-
-  if (authBusy || !requireDatabase()) return;
+async function signIn() {
+  clearMessage();
 
   const email = $("email").value.trim();
   const password = $("password").value;
 
-  if (!email || password.length < 6) {
-    notify("Enter your email and a password with at least 6 characters.");
+  if (!email || !password) {
+    showMessage("Enter your email and password.", "error");
     return;
   }
 
-  const button = $("authSubmit");
-
-  authBusy = true;
-  button.disabled = true;
-  button.textContent = signupMode ? "Creating account…" : "Signing in…";
+  $("loginBtn").disabled = true;
 
   try {
-    if (signupMode) {
-      const display = $("displayName").value.trim() || email.split("@")[0];
+    const {data,error} = await db.auth.signInWithPassword({email,password});
+    if (error) throw error;
 
-      const username = (
-        $("username").value.trim() || email.split("@")[0]
-      ).toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
-
-      if (!username) throw Error("Choose a valid username.");
-
-      const {data,error} = await db.auth.signUp({
-        email,
-        password,
-        options:{
-          data:{
-            display_name:display,
-            username:username
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session && data.user) {
-        user = data.user;
-        await saveProfile(display,username);
-        await afterLogin();
-        notify("Account created. Welcome to the arena!");
-      } else {
-        signupMode = false;
-        toggleAuthMode();
-        $("email").value = email;
-        notify("Account created! Check your email to confirm, then sign in.");
-      }
-
-    } else {
-      const {data,error} = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-      if (!data.user) throw Error("Sign-in did not return a user.");
-
-      user = data.user;
-      await afterLogin();
-      notify("You're in. Let's play!");
-    }
-
-  } catch (error) {
-    console.error("Authentication:",error);
-    notify(error.message || "Authentication failed.");
+    currentUser = data.user;
+    await loadProfile();
+    showDashboard();
+    showMessage("Welcome back, " + currentUsername() + "!", "success");
+  } catch(error) {
+    showMessage(error.message || "Sign in failed.", "error");
   } finally {
-    authBusy = false;
-    button.disabled = false;
-    button.textContent = signupMode ? "Create account" : "Sign in";
+    $("loginBtn").disabled = false;
   }
 }
 
-async function afterLogin() {
-  if (!user) return;
+async function loadProfile() {
+  if (!currentUser) return;
 
-  hideAuth();
+  const metadata = currentUser.user_metadata || {};
+  const username = cleanUsername(
+    metadata.display_name || metadata.username ||
+    currentUser.email?.split("@")[0] || "Player"
+  );
 
-  await loadProfile();
-  await loadCounts();
-  await loadLeaderboard();
+  const {data,error} = await db
+    .from("game_profiles")
+    .upsert({
+      user_id:currentUser.id,
+      username,
+      display_name:username
+    },{onConflict:"user_id"})
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Profile error:",error);
+    currentProfile = {username,display_name:username};
+  } else {
+    currentProfile = data;
+  }
 }
 
 async function signOut() {
-  if (!requireDatabase()) return;
-
-  const {error} = await db.auth.signOut();
-
-  if (error) {
-    notify(error.message);
-    return;
-  }
-
-  user = null;
-  profile = null;
-  room = null;
-
-  $("profile").textContent = "Sign in to create your profile.";
-  $("leaderboard").textContent = "Sign in to see scores.";
-  $("currentRoom").innerHTML = "";
-  $("createdRoom").innerHTML = "";
-
-  updateAuthButton();
-  notify("Signed out.");
+  await db.auth.signOut();
+  currentUser = null;
+  currentProfile = null;
+  currentRoom = null;
+  setSignedInUI();
+  showSection("authPanel");
+  showMessage("You have signed out.", "success");
 }
 
-/* ROOM CREATION */
-async function createRoom() {
-  if (!requireDatabase()) return;
+async function restoreSession() {
+  try {
+    const {data,error} = await db.auth.getSession();
+    if (error) throw error;
 
-  if (!user) {
-    notify("Sign in before creating a room.");
-    showAuth();
+    if (data.session?.user) {
+      currentUser = data.session.user;
+      await loadProfile();
+      showDashboard();
+    } else {
+      showSection("authPanel");
+    }
+  } catch(error) {
+    console.error(error);
+    showSection("authPanel");
+    showMessage("Could not restore your session. Please sign in again.", "error");
+  }
+}
+
+function showDashboard() {
+  clearMessage();
+  setSignedInUI();
+  showSection("dashboard");
+}
+
+/* ------------------------------------------------
+   GAME SELECTION
+------------------------------------------------- */
+
+function selectGame(game) {
+  if (!gameNames[game]) return;
+  currentGame = game;
+  $("gameSelect").value = game;
+
+  document.querySelectorAll(".game-card").forEach(card => {
+    card.classList.toggle("selected",card.dataset.game === game);
+  });
+}
+
+/* ------------------------------------------------
+   CREATE ROOM
+------------------------------------------------- */
+
+async function createRoom() {
+  clearMessage();
+
+  if (!currentUser) {
+    showMessage("Please sign in first.", "error");
     return;
   }
 
-  const name = $("roomName").value.trim() ||
-    ${getPlayerName()}'s room;
+  const roomName = $("roomName").value.trim() ||
+    currentUsername() + "'s room";
 
-  const type = $("roomGame").value;
+  currentGame = $("gameSelect").value;
+
+  $("createRoomBtn").disabled = true;
 
   try {
-    let data = null;
-    let error = null;
+    let room = null;
+    let lastError = null;
 
-    for (let i=0;i<4;i++) {
-      const result = await db.from("game_rooms").insert({
-        room_name:name,
-        join_code:generateCode(),
-        game_type:type,
-        host_id:user.id,
-        status:"waiting"
-      }).select("*").single();
+    for (let attempt=0; attempt<4; attempt++) {
+      const code = randomCode();
 
-      data = result.data;
-      error = result.error;
+      const {data,error} = await db
+        .from("game_rooms")
+        .insert({
+          room_name:roomName,
+          join_code:code,
+          game_type:databaseGameTypes[currentGame],
+          host_id:currentUser.id,
+          status:"waiting"
+        })
+        .select()
+        .single();
 
-      if (!error) break;
-
-      if (!/duplicate|unique/i.test(error.message)) throw error;
+      if (!error) {
+        room = data;
+        break;
+      }
+      lastError = error;
     }
 
-    if (error) throw error;
-    if (!data) throw Error("Room could not be created.");
+    if (!room) throw lastError || new Error("Could not create room.");
 
-    room = data;
+    const {error:memberError} = await db
+      .from("game_room_members")
+      .upsert({
+        room_id:room.id,
+        user_id:currentUser.id,
+        score:0
+      },{onConflict:"room_id,user_id"});
 
-    await addMember(room.id);
+    if (memberError) throw memberError;
 
-    $("createdRoom").innerHTML = `
-      <div class="listrow">
-        <div>
-          <div class="small">SHARE THIS CODE</div>
-          <strong style="font-size:23px;letter-spacing:3px">${safe(room.join_code)}</strong>
-        </div>
-        <button type="button" onclick="copyCode()">Copy</button>
-      </div>
-    `;
+    currentRoom = room;
+    await openRoom();
+    showMessage("Your room has been created!", "success");
 
-    renderRoom();
-    await loadCounts();
-
-    notify("Room created! Share the code with your friends.");
-
-  } catch (error) {
-    console.error("Create room:",error);
-    notify(error.message || "Could not create room.");
+  } catch(error) {
+    showMessage(error.message || "Room creation failed.", "error");
+  } finally {
+    $("createRoomBtn").disabled = false;
   }
 }
 
-async function copyCode() {
-  if (!room) return;
+/* ------------------------------------------------
+   JOIN ROOM
+------------------------------------------------- */
 
-  try {
-    await navigator.clipboard.writeText(room.join_code);
-    notify("Room code copied!");
-  } catch (error) {
-    prompt("Copy your room code:",room.join_code);
-  }
-}
-
-/* JOIN ROOM */
 async function joinRoom() {
-  if (!requireDatabase()) return;
+  clearMessage();
 
-  if (!user) {
-    notify("Sign in before joining a room.");
-    showAuth();
+  const code = $("joinCode").value.trim().toUpperCase();
+
+  if (!code) {
+    showMessage("Enter a room code first.", "error");
     return;
   }
 
-  const joinCode = $("joinCode").value.trim().toUpperCase();
-
-  if (!joinCode) {
-    notify("Enter a room code.");
-    return;
-  }
+  $("joinRoomBtn").disabled = true;
 
   try {
-    const {data,error} = await db.from("game_rooms")
+    const {data:room,error} = await db
+      .from("game_rooms")
       .select("*")
-      .eq("join_code",joinCode)
+      .eq("join_code",code)
       .maybeSingle();
 
     if (error) throw error;
 
-    if (!data) {
-      throw Error("Room not found. Check the code with your friend.");
-    }
-
-    if (data.status === "finished") {
-      throw Error("This room has finished.");
-    }
-
-    room = data;
-
-    await addMember(room.id);
-    renderRoom();
-
-    notify("You joined " + room.room_name + "!");
-
-  } catch (error) {
-    console.error("Join room:",error);
-    notify(error.message || "Could not join room.");
-  }
-}
-
-async function addMember(roomId) {
-  if (!user) return;
-
-  const {error} = await db.from("game_room_members").upsert({
-    room_id:roomId,
-    user_id:user.id,
-    score:0
-  },{
-    onConflict:"room_id,user_id",
-    ignoreDuplicates:true
-  });
-
-  if (error) {
-    console.warn("Membership:",error.message);
-    throw error;
-  }
-}
-
-function renderRoom() {
-  if (!room) return;
-
-  $("currentRoom").innerHTML = `
-    <div class="listrow">
-      <div>
-        <strong>${safe(room.room_name)}</strong>
-        <div class="small">
-          Code: ${safe(room.join_code)} ·
-          ${safe(titles[room.game_type] || room.game_type)}
-        </div>
-      </div>
-      <button type="button" onclick="play('${safe(room.game_type)}')">Play →</button>
-    </div>
-  `;
-}
-
-/* WEBSITE STATISTICS */
-async function loadCounts() {
-  if (!db) return;
-
-  try {
-    const [rooms,players] = await Promise.all([
-      db.from("game_rooms")
-        .select("*",{count:"exact",head:true})
-        .neq("status","finished"),
-
-      db.from("game_profiles")
-        .select("*",{count:"exact",head:true})
-    ]);
-
-    $("roomCount").textContent =
-      rooms.error ? "—" : (rooms.count ?? 0);
-
-    $("playerCount").textContent =
-      players.error ? "—" : (players.count ?? 0);
-
-  } catch (error) {
-    console.warn("Counts:",error);
-  }
-}
-
-/* LEADERBOARD */
-async function loadLeaderboard() {
-  const el = $("leaderboard");
-
-  if (!user) {
-    el.textContent = "Sign in to see scores.";
-    return;
-  }
-
-  try {
-    const {data:members,error} = await db.from("game_room_members")
-      .select("user_id,score")
-      .order("score",{ascending:false})
-      .limit(500);
-
-    if (error) throw error;
-
-    if (!members?.length) {
-      el.innerHTML = '<p class="muted">No scores yet. Play a game to get started!</p>';
+    if (!room) {
+      showMessage("We couldn't find that room. Check the code.", "error");
       return;
     }
 
-    const totals = {};
-
-    members.forEach(member => {
-      totals[member.user_id] =
-        (totals[member.user_id] || 0) + (Number(member.score) || 0);
-    });
-
-    const ids = Object.keys(totals)
-      .sort((a,b) => totals[b] - totals[a])
-      .slice(0,8);
-
-    const {data:people,error:peopleError} = await db.from("game_profiles")
-      .select("user_id,display_name,username")
-      .in("user_id",ids);
-
-    if (peopleError) throw peopleError;
-
-    const byId = Object.fromEntries(
-      (people || []).map(person => [person.user_id,person])
-    );
-
-    el.innerHTML = ids.map((id,index) => `
-      <div class="listrow">
-        <div>
-          <strong>${index+1}. ${safe(byId[id]?.display_name || byId[id]?.username || "Player")}</strong>
-          <div class="small">@${safe(byId[id]?.username || "player")}</div>
-        </div>
-        <strong>${totals[id]} pts</strong>
-      </div>
-    `).join("");
-
-  } catch (error) {
-    console.error("Leaderboard:",error);
-    el.innerHTML = <p class="muted">Leaderboard couldn't load: ${safe(error.message)}</p>;
-  }
-}
-
-/* START GAMES */
-async function play(type) {
-  if (!requireDatabase()) return;
-
-  if (!user) {
-    notify("Sign in to play and save your score.");
-    showAuth();
-    return;
-  }
-
-  if (!titles[type]) {
-    notify("That game could not be found.");
-    return;
-  }
-
-  gameType = type;
-
-  try {
-    const {data,error} = await db.from("game_questions")
-      .select("id,game_type,question,option_a,option_b,difficulty")
-      .eq("game_type",type)
-      .limit(60);
-
-    if (error) {
-      console.warn("Using built-in questions:",error.message);
+    if (room.status === "finished") {
+      showMessage("This room has already finished.", "error");
+      return;
     }
 
-    questions = (data || []).filter(q => q.question);
-
-    /* Built-in questions are used if the database has no questions. */
-    if (!questions.length) {
-      questions = (prompts[type] || prompts.random_chaos).map((item,index) => ({
-        id:null,
-        game_type:type,
-        question:item[0],
-        option_a:item[1],
-        option_b:item[2],
-        fallback_index:index
-      }));
-    }
-
-    questions.sort(() => Math.random()-0.5);
-
-    /* Create a solo game room if the player has not joined one. */
-    if (!room) {
-      const {data:newRoom,error:roomError} = await db.from("game_rooms")
-        .insert({
-          room_name:${getPlayerName()}'s game,
-          join_code:generateCode(),
-          game_type:type,
-          host_id:user.id,
-          status:"playing"
-        })
-        .select("*")
-        .single();
-
-      if (!roomError && newRoom) {
-        room = newRoom;
-        await addMember(room.id);
-        renderRoom();
-        await loadCounts();
-      } else {
-        console.warn("Solo room:",roomError?.message);
-      }
-    }
-
-    questionIndex = 0;
-    score = 0;
-    answerBusy = false;
-
-    $("gameTitle").textContent = titles[type];
-    $("gamebox").classList.remove("hidden");
-
-    showQuestion();
-
-  } catch (error) {
-    console.error("Start game:",error);
-    notify(error.message || "Could not start game.");
-  }
-}
-
-/* DISPLAY QUESTIONS */
-function showQuestion() {
-  const question = questions[questionIndex];
-
-  if (!question) {
-    finishGame();
-    return;
-  }
-
-  $("progress").textContent =
-    Question ${questionIndex+1} of ${questions.length};
-
-  $("question").textContent = question.question;
-
-  $("options").innerHTML = `
-    <button type="button" onclick="answer(0)">
-      ${safe(question.option_a || "Option A")}
-    </button>
-    <button type="button" onclick="answer(1)">
-      ${safe(question.option_b || "Option B")}
-    </button>
-  `;
-
-  $("feedback").textContent =
-    "Choose an option. Keep the dares fun, safe, and respectful.";
-
-  const next = $("next");
-  next.classList.add("hidden");
-  next.textContent = "Next question →";
-  next.onclick = nextQuestion;
-}
-
-/* SAVE ANSWERS AND SCORES */
-async function answer(choice) {
-  if (answerBusy) return;
-
-  const question = questions[questionIndex];
-  if (!question) return;
-
-  answerBusy = true;
-
-  document.querySelectorAll("#options button").forEach(button => {
-    button.disabled = true;
-  });
-
-  const response = choice === 0
-    ? (question.option_a || "Option A")
-    : (question.option_b || "Option B");
-
-  score++;
-
-  $("feedback").textContent =
-    You chose: ${response}. +1 point for playing!;
-
-  try {
-    if (room && question.id) {
-      const {error} = await db.from("game_answers").insert({
+    const {error:memberError} = await db
+      .from("game_room_members")
+      .upsert({
         room_id:room.id,
-        question_id:question.id,
-        user_id:user.id,
-        answer:response,
-        points:1
-      });
+        user_id:currentUser.id,
+        score:0
+      },{onConflict:"room_id,user_id"});
 
-      if (error) console.warn("Answer saving:",error.message);
-    }
+    if (memberError) throw memberError;
 
-    if (room) {
-      const {data:member,error} = await db.from("game_room_members")
-        .select("score")
-        .eq("room_id",room.id)
-        .eq("user_id",user.id)
-        .maybeSingle();
+    currentRoom = room;
+    currentGame = Object.keys(databaseGameTypes).find(
+      key => databaseGameTypes[key] === room.game_type
+    ) || room.game_type;
 
-      if (error) throw error;
+    await openRoom();
+    showMessage("You joined the squad!", "success");
 
-      if (member) {
-        const {error:updateError} = await db.from("game_room_members")
-          .update({
-            score:(Number(member.score) || 0) + 1
-          })
-          .eq("room_id",room.id)
-          .eq("user_id",user.id);
-
-        if (updateError) throw updateError;
-      }
-    }
-
-  } catch (error) {
-    console.warn("Score saving:",error);
-    notify("Your answer was recorded locally, but the score may not have saved.");
-  }
-
-  answerBusy = false;
-
-  const next = $("next");
-  next.classList.remove("hidden");
-
-  if (questionIndex === questions.length-1) {
-    next.textContent = "See results →";
+  } catch(error) {
+    showMessage(error.message || "Could not join this room.", "error");
+  } finally {
+    $("joinRoomBtn").disabled = false;
   }
 }
 
-/* NEXT QUESTION */
-function nextQuestion() {
-  questionIndex++;
+/* ------------------------------------------------
+   ROOM DISPLAY
+------------------------------------------------- */
 
-  if (questionIndex >= questions.length) {
-    finishGame();
-    return;
-  }
+async function openRoom() {
+  if (!currentRoom) return;
 
-  answerBusy = false;
-  showQuestion();
+  clearMessage();
+  showSection("roomPanel");
+
+  $("roomTitle").textContent = currentRoom.room_name;
+  $("roomCode").textContent = currentRoom.join_code;
+  $("roomGameName").textContent = gameNames[currentGame] || currentRoom.game_type;
+
+  await loadMembers();
 }
 
-/* GAME RESULTS */
-async function finishGame() {
-  $("progress").textContent = "ROUND COMPLETE";
-  $("question").textContent = You earned ${score} points! 🎉;
-  $("options").innerHTML = "";
-  $("feedback").textContent = "Invite the squad for another round!";
+async function loadMembers() {
+  if (!currentRoom) return;
 
-  const next = $("next");
-  next.classList.remove("hidden");
-  next.textContent = "Play again ↻";
-  next.onclick = () => play(gameType);
-
-  answerBusy = false;
-
-  await loadLeaderboard();
-  await loadCounts();
-}
-
-function closeGame() {
-  $("gamebox").classList.add("hidden");
-  answerBusy = false;
-}
-
-/* INITIALISE WEBSITE */
-async function init() {
-  $("year").textContent = new Date().getFullYear();
-
-  $("authButton").addEventListener("click",() => {
-    if (user) {
-      $("profile").scrollIntoView({behavior:"smooth",block:"center"});
-    } else {
-      showAuth();
-    }
-  });
-
-  $("authForm").addEventListener("submit",submitAuth);
-  $("switchMode").addEventListener("click",toggleAuthMode);
-  $("cancelAuth").addEventListener("click",hideAuth);
-
-  $("joinCode").addEventListener("input",function() {
-    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-  });
-
-  window.addEventListener("error",event => {
-    console.error("Page error:",event.message);
-    notify("A website error occurred. Refresh and try again.");
-  });
-
-  window.addEventListener("unhandledrejection",event => {
-    console.error("Background error:",event.reason);
-  });
-
-  if (!window.supabase?.createClient) {
-    notify("Supabase failed to load. Check your internet connection.");
-    return;
-  }
+  const el = $("membersList");
+  el.innerHTML = '<p class="muted">Loading members...</p>';
 
   try {
-    db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    /* Listen for login and logout changes. */
-    db.auth.onAuthStateChange((event,session) => {
-      if (event === "SIGNED_OUT") {
-        user = null;
-        profile = null;
-        room = null;
-
-        updateAuthButton();
-        $("profile").textContent = "Sign in to create your profile.";
-        $("leaderboard").textContent = "Sign in to see scores.";
-        $("currentRoom").innerHTML = "";
-        $("createdRoom").innerHTML = "";
-      }
-
-      if (event === "SIGNED_IN" && session?.user) {
-        user = session.user;
-
-        if (!authListenerReady) return;
-
-        setTimeout(() => {
-          afterLogin().catch(error => {
-            console.error("Login setup:",error);
-            notify("Signed in, but profile information could not load.");
-          });
-        },0);
-      }
-    });
-
-    const {data,error} = await db.auth.getSession();
+    const {data,error} = await db
+      .from("game_room_members")
+      .select("user_id,score,game_profiles(username,display_name)")
+      .eq("room_id",currentRoom.id)
+      .order("joined_at",{ascending:true});
 
     if (error) throw error;
 
-    authListenerReady = true;
-
-    if (data.session?.user) {
-      user = data.session.user;
-      await afterLogin();
-    } else {
-      updateAuthButton();
-      await loadCounts();
+    if (!data?.length) {
+      el.innerHTML = '<p class="muted">No squad members yet.</p>';
+      return;
     }
 
-  } catch (error) {
-    console.error("App initialization:",error);
-    updateAuthButton();
-    notify("Connection issue: " + (error.message || "Unable to connect to Supabase."));
+    el.innerHTML = data.map(member => {
+      const profile = member.game_profiles || {};
+      const name = profile.display_name || profile.username || "Player";
+      return `<div class="member">
+        <span>${escapeHTML(name)} ${member.user_id === currentRoom.host_id ? "👑" : ""}</span>
+        <strong>${Number(member.score || 0)} pts</strong>
+      </div>`;
+    }).join("");
+
+  } catch(error) {
+    console.error(error);
+    el.innerHTML = '<p class="muted">Could not load members. Check your Supabase permissions.</p>';
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded",init);
-} else {
-  init();
+async function copyRoomCode() {
+  try {
+    await navigator.clipboard.writeText(currentRoom.join_code);
+    showMessage("Room code copied!", "success");
+  } catch {
+    showMessage("Your room code is: " + currentRoom.join_code, "info");
+  }
 }
-</script>
 
+async function leaveRoom() {
+  if (!currentRoom) return;
+
+  try {
+    const {error} = await db
+      .from("game_room_members")
+      .delete()
+      .eq("room_id",currentRoom.id)
+      .eq("user_id",currentUser.id);
+
+    if (error) throw error;
+
+    currentRoom = null;
+    showDashboard();
+    showMessage("You left the room.", "success");
+  } catch(error) {
+    showMessage(error.message || "Could not leave the room.", "error");
+  }
+}
+
+/* ------------------------------------------------
+   START GAME AND LOAD QUESTIONS
+------------------------------------------------- */
+
+async function startGame() {
+  if (!currentRoom) return;
+
+  clearMessage();
+
+  try {
+    const {error} = await db
+      .from("game_rooms")
+      .update({status:"playing"})
+      .eq("id",currentRoom.id);
+
+    if (error) throw error;
+
+    await loadQuestions();
+    questionIndex = 0;
+    showSection("gamePanel");
+    displayQuestion();
+
+  } catch(error) {
+    showMessage(error.message || "Could not start the game.", "error");
+  }
+}
+
+async function loadQuestions() {
+  const dbType = databaseGameTypes[currentGame];
+
+  const {data,error} = await db
+    .from("game_questions")
+    .select("id,game_type,question,option_a,option_b,difficulty")
+    .eq("game_type",dbType);
+
+  if (error) {
+    console.warn("Using built-in questions:",error.message);
+    questions = [];
+  } else {
+    questions = data || [];
+  }
+
+  if (!questions.length) {
+    questions = (fallbackQuestions[currentGame] || fallbackQuestions.random_chaos)
+      .map((item,index) => ({
+        id:"local-" + index,
+        question:item.question,
+        option_a:item.a,
+        option_b:item.b,
+        option_c:item.c || null,
+        option_d:item.d || null
+      }));
+  }
+
+  questions = [...questions].sort(() => Math.random() - 0.5);
+}
+
+/* ------------------------------------------------
+   DISPLAY QUESTIONS
+------------------------------------------------- */
+
+function displayQuestion() {
+  if (!questions.length) {
+    $("questionText").textContent = "No questions available.";
+    return;
+  }
+
+  answered = false;
+  answerBusy = false;
+
+  const q = questions[questionIndex];
+
+  $("gameTitle").textContent = gameNames[currentGame];
+  $("questionCount").textContent =
+    "Question " + (questionIndex+1) + " of " + questions.length;
+
+  $("questionText").textContent = q.question;
+  $("answerFeedback").textContent = "";
+  $("nextQuestionBtn").classList.add("hidden");
+
+  const options = [
+    q.option_a || q.a,
+    q.option_b || q.b,
+    q.option_c || q.c,
+    q.option_d || q.d
+  ].filter(Boolean);
+
+  const answerList = $("answerList");
+  answerList.innerHTML = "";
+
+  options.forEach(option => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.addEventListener("click",() => submitAnswer(option));
+    answerList.appendChild(button);
+  });
+
+  if (!options.length) {
+    const button = document.createElement("button");
+    button.textContent = "Done!";
+    button.addEventListener("click",() => submitAnswer("Done"));
+    answerList.appendChild(button);
+  }
+}
+
+/* ------------------------------------------------
+   SUBMIT ANSWER AND SCORE
+------------------------------------------------- */
+
+async function submitAnswer(response) {
+  if (answered || answerBusy) return;
+
+  answerBusy = true;
+  answered = true;
+
+  document.querySelectorAll("#answerList button").forEach(button => {
+    button.disabled = true;
+  });
+
+  const q = questions[questionIndex];
+  const points = 1;
+
+  try {
+    if (!String(q.id).startsWith("local-")) {
+      const {error} = await db
+        .from("game_answers")
+        .insert({
+          room_id:currentRoom.id,
+          question_id:q.id,
+          user_id:currentUser.id,
+          answer:String(response),
+          points
+        });
+
+      if (error) throw error;
+    }
+
+    const {data:member,error:memberError} = await db
+      .from("game_room_members")
+      .select("score")
+      .eq("room_id",currentRoom.id)
+      .eq("user_id",currentUser.id)
+      .single();
+
+    if (memberError) throw memberError;
+
+    const {error:updateError} = await db
+      .from("game_room_members")
+      .update({score:Number(member.score || 0)+points})
+      .eq("room_id",currentRoom.id)
+      .eq("user_id",currentUser.id);
+
+    if (updateError) throw updateError;
+
+    $("answerFeedback").textContent =
+      "You chose: " + response + ". +1 point for playing!";
+
+  } catch(error) {
+    console.error("Answer/score error:",error);
+    $("answerFeedback").textContent =
+      "Your answer was selected, but saving the score failed: " + error.message;
+  }
+
+  answerBusy = false;
+  $("nextQuestionBtn").classList.remove("hidden");
+}
+
+async function nextQuestion() {
+  questionIndex++;
+
+  if (questionIndex < questions.length) {
+    displayQuestion();
+  } else {
+    await finishGame();
+  }
+}
+
+async function finishGame() {
+  $("questionText").textContent = "That's a wrap! 🎉";
+  $("questionCount").textContent = "Game completed";
+  $("answerList").innerHTML = "";
+  $("nextQuestionBtn").classList.add("hidden");
+
+  const {data:member} = await db
+    .from("game_room_members")
+    .select("score")
+    .eq("room_id",currentRoom.id)
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  $("answerFeedback").textContent =
+    "You earned " + Number(member?.score || 0) + " points! 🎉";
+
+  await loadLeaderboard();
+}
+
+/* ------------------------------------------------
+   LEADERBOARD
+------------------------------------------------- */
+
+async function loadLeaderboard() {
+  if (!currentRoom) return;
+
+  const el = $("leaderboardList");
+  el.innerHTML = '<p class="muted">Loading leaderboard...</p>';
+
+  try {
+    const {data,error} = await db
+      .from("game_room_members")
+      .select("user_id,score,game_profiles(username,display_name)")
+      .eq("room_id",currentRoom.id)
+      .order("score",{ascending:false});
+
+    if (error) throw error;
+
+    if (!data?.length) {
+      el.innerHTML = '<p class="muted">No scores yet.</p>';
+      return;
+    }
+
+    el.innerHTML = data.map((member,index) => {
+      const profile = member.game_profiles || {};
+      const name = profile.display_name || profile.username || "Player";
+      const medal = ["🥇","🥈","🥉"][index] || "⭐";
+
+      return `<div class="member">
+        <span>${medal} ${escapeHTML(name)}</span>
+        <strong>${Number(member.score || 0)} pts</strong>
+      </div>`;
+    }).join("");
+
+  } catch(error) {
+    el.innerHTML = '<p class="muted">Leaderboard could not load: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
+
+async function showLeaderboard() {
+  showSection("leaderboardPanel");
+  await loadLeaderboard();
+}
+
+/* ------------------------------------------------
+   BUTTON EVENT LISTENERS
+------------------------------------------------- */
+
+$("signupBtn").addEventListener("click",signUp);
+$("loginBtn").addEventListener("click",signIn);
+$("logoutBtn").addEventListener("click",signOut);
+
+$("createRoomBtn").addEventListener("click",createRoom);
+$("joinRoomBtn").addEventListener("click",joinRoom);
+
+$("copyCodeBtn").addEventListener("click",copyRoomCode);
+$("refreshRoomBtn").addEventListener("click",loadMembers);
+$("leaveRoomBtn").addEventListener("click",leaveRoom);
+
+$("startGameBtn").addEventListener("click",startGame);
+$("nextQuestionBtn").addEventListener("click",nextQuestion);
+$("backToRoomBtn").addEventListener("click",openRoom);
+
+$("leaderboardRefreshBtn").addEventListener("click",loadLeaderboard);
+
+document.querySelectorAll(".game-card").forEach(card => {
+  card.addEventListener("click",() => selectGame(card.dataset.game));
+});
+
+$("gameSelect").addEventListener("change",event => {
+  selectGame(event.target.value);
+});
+
+/* ------------------------------------------------
+   START APP
+------------------------------------------------- */
+
+selectGame("who_knows_me_best");
+restoreSession();
+
+</script>
 </body>
 </html>
