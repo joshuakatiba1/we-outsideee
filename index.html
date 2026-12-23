@@ -195,6 +195,16 @@ function renderPersonality(){
  q.a.forEach(([label,type])=>{const b=document.createElement("button");b.className="option "+(pAnswers[pIndex]===type?"selected choice":"");b.textContent=label;b.onclick=()=>{pAnswers[pIndex]=type;renderPersonality();};$("pOptions").appendChild(b);});
  $("pBack").disabled=pIndex===0;$("pNext").disabled=pAnswers[pIndex]===null;$("pNext").textContent=pIndex===7?"Save and reveal my Wrapped ✨":"Next question →";
 }
+ function nextPersonality(){
+    if(pAnswers[pIndex] === null) return;
+
+    if(pIndex < 7){
+        pIndex++;
+        renderPersonality();
+    } else {
+        finishPersonality();
+    }
+}
 function personalityType(){
  const validTypes = [
   "party","loyal","menace","soft",
@@ -251,7 +261,7 @@ async function renderResults(){
 async function refreshResults(){try{await renderResults();message("Group results refreshed.","success");}catch(e){message(e.message,"error");}}
 function saveResult(){const blob=new Blob([lastPersonalText],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="friendship-wrapped-result.txt";a.click();URL.revokeObjectURL(url);}
 $("createBtn").onclick=createRoom;$("joinBtn").onclick=joinRoom;$("copyCodeBtn").onclick=copyCode;$("refreshBtn").onclick=refreshLobby;$("startBtn").onclick=startQuestions;$("homeBtn").onclick=()=>show("home");
-$("nextBtn").onclick=nextYes;$("backBtn").onclick=backYes;$("pNext").onclick=finishPersonality;
+$("nextBtn").onclick=nextYes;$("backBtn").onclick=backYes;$("pNext").onclick=nextPersonality;
 $("pBack").onclick=()=>{if(pIndex>0){pIndex--;renderPersonality();}else{show("yesQuiz");qIndex=29;renderYes();}};
 $("refreshResultsBtn").onclick=refreshResults;$("saveBtn").onclick=saveResult;$("lobbyFromResults").onclick=()=>openLobby();
 $("roomCodeInput").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""));
