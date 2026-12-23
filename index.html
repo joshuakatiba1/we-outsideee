@@ -195,7 +195,26 @@ function renderPersonality(){
  q.a.forEach(([label,type])=>{const b=document.createElement("button");b.className="option "+(pAnswers[pIndex]===type?"selected choice":"");b.textContent=label;b.onclick=()=>{pAnswers[pIndex]=type;renderPersonality();};$("pOptions").appendChild(b);});
  $("pBack").disabled=pIndex===0;$("pNext").disabled=pAnswers[pIndex]===null;$("pNext").textContent=pIndex===7?"Save and reveal my Wrapped ✨":"Next question →";
 }
-function personalityType(){const counts={};pAnswers.forEach(t=>counts[t]=(counts[t]||0)+1);return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];}
+function personalityType(){
+ const validTypes = [
+  "party","loyal","menace","soft",
+  "adventure","observer","realist","planner"
+ ];
+
+ if(pAnswers.length !== 8 ||
+    pAnswers.some(t => !validTypes.includes(t))){
+   throw new Error("Please complete all 8 personality questions.");
+ }
+
+ const counts = {};
+ pAnswers.forEach(t => {
+  counts[t] = (counts[t] || 0) + 1;
+ });
+
+ return Object.keys(counts).sort(
+  (a,b) => counts[b] - counts[a]
+ )[0];
+}
 async function finishPersonality(){
  const type=personalityType();$("pNext").disabled=true;
  try{
