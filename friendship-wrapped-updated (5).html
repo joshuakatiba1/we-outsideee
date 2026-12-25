@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1d">
+<title>We Outsideee | Friendship Wrapped for 6</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#100d1d;--panel:#1c1730;--panel2:#29213f;--pink:#ff4fa3;--cyan:#43e5e5;--purple:#9b79ff;--text:#fff;--muted:#b9b2ca;--border:#40365b;--green:#70e6a2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 8% 0%,#39205d 0,transparent 34%),radial-gradient(circle at 100% 85%,#123d50 0,transparent 32%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}.logo span{color:var(--pink)}.header-note{font-size:12px;color:var(--muted)}
+main{width:min(900px,92%);margin:28px auto 70px}.hero{text-align:center;padding:22px 8px 28px}.tag{display:inline-block;color:var(--cyan);border:1px solid #287b83;padding:8px 14px;border-radius:30px;font-size:11px;letter-spacing:1.5px;font-weight:800}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:18px 0 12px}h1 span{background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.muted{color:var(--muted);line-height:1.65}.panel{background:rgba(28,23,48,.96);border:1px solid var(--border);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #0004;margin-bottom:18px}
+.hidden{display:none!important}label{display:block;color:var(--muted);font-size:13px;margin:15px 0 7px}
+input{width:100%;background:#120f20;color:white;border:1px solid var(--border);border-radius:12px;padding:14px;outline:none}input:focus{border-color:var(--cyan)}
+button.primary{border:0;border-radius:12px;padding:14px 20px;font-weight:850;color:#160f25;background:linear-gradient(100deg,var(--pink),#ff91c4);transition:.2s}
+button.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}button.secondary{border:1px solid var(--border);border-radius:12px;padding:13px 18px;color:white;background:var(--panel2);font-weight:750}
+button.cyan{background:linear-gradient(100deg,var(--cyan),#83ffff);color:#071c25;border:0;border-radius:12px;padding:14px 20px;font-weight:850}
+.full{width:100%;margin-top:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.progress{height:8px;background:#100d1d;border-radius:99px;overflow:hidden;margin:14px 0 24px}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s}
+.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px}.question{font-size:clamp(23px,4vw,32px);font-weight:850;line-height:1.3;margin:14px 0 10px}.hint{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:24px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{border:1px solid var(--border);background:#29213f;color:white;border-radius:15px;text-align:center;padding:17px 13px;min-height:70px;font-size:16px;font-weight:800;transition:.18s}.option:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.option.selected.yes{border:2px solid var(--green);background:#1d3a38;color:#b9ffda}.option.selected.no{border:2px solid var(--pink);background:#43243e;color:#ffd0e6}.option.selected.choice{border:2px solid var(--cyan);background:#193b48;color:#c8fbff}
+.nav,.actions{display:flex;gap:10px;margin-top:22px}.nav button,.actions button{flex:1}
+.roomcode{font-size:clamp(30px,8vw,44px);font-weight:950;letter-spacing:7px;text-align:center;color:var(--cyan);padding:12px}
+.status{padding:13px;border-radius:12px;margin:12px 0;font-size:13px;line-height:1.5}.status.error{background:#512d3b;color:#ffc1c1}.status.success{background:#183e35;color:#a7ffd0}.status.info{background:#26334d;color:#c8e0ff}
+.member{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}.member:last-child{border:0}
+.result-hero{text-align:center;padding:10px 0 22px}.result-hero .emoji{font-size:54px}.result-hero h2{font-size:clamp(28px,6vw,44px);margin:10px 0}.result-hero h2 span{color:var(--pink)}
+.score{font-size:clamp(48px,12vw,76px);font-weight:950;letter-spacing:-3px;background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.score-label{color:var(--muted);font-size:13px}.meter{height:12px;border-radius:99px;background:#100d1d;overflow:hidden;margin:14px 0 20px}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan))}
+.result-card{border:1px solid var(--border);border-radius:17px;padding:18px;margin:12px 0;background:#211a35}.result-card small{color:var(--cyan);font-weight:850;letter-spacing:1px;text-transform:uppercase}.result-card h3{margin:9px 0;font-size:21px}.result-card p{color:var(--muted);line-height:1.55;margin:0}
+.personality-name{font-size:22px;font-weight:950;color:var(--pink);margin:7px 0}.personality-rating{font-size:30px;font-weight:900;color:var(--cyan)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.pill{background:#302544;border:1px solid var(--border);border-radius:30px;padding:8px 12px;font-size:12px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}.actions{flex-wrap:wrap}.actions button{min-width:130px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+
+/* FRIENDSHIP WRAPPED RESULTS ANIMATIONS */
+.animate-in{opacity:0;transform:translateY(24px) scale(.98);animation:revealCard .75s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes revealCard{to{opacity:1;transform:translateY(0) scale(1)}}
+.result-hero .emoji{display:inline-block;animation:emojiPop 1s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes emojiPop{0%{transform:scale(0) rotate(-25deg);opacity:0}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.score{animation:scoreGlow 2s ease-in-out infinite alternate}
+@keyframes scoreGlow{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 15px #ff4fa355)}}
+.meter span{width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.result-card{transition:transform .25s,border-color .25s}
+.result-card:hover{transform:translateY(-3px);border-color:var(--purple)}
+.result-explanation{background:#171326;border-left:3px solid var(--cyan);padding:13px 15px;border-radius:0 12px 12px 0;margin-top:13px;color:var(--muted);font-size:13px;line-height:1.7}
+.result-number{font-size:25px;font-weight:950;color:var(--cyan);margin:8px 0}
+.category-result{padding:14px 0;border-bottom:1px solid var(--border)}
+.category-result:last-child{border-bottom:0}
+.result-intro{color:var(--muted);line-height:1.7;font-size:14px;margin:8px 0 18px}
+.result-section-title{margin:28px 0 8px;font-size:22px}
+.result-badge{display:inline-block;padding:6px 11px;border-radius:30px;background:#302544;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* SPOTIFY-WRAPPED-INSPIRED STORY PRESENTATION */
+#results.wrapped-mode{background:#111;overflow:hidden;padding:0;border:0;box-shadow:none}
+#results.wrapped-mode>:not(#wrappedDeck):not(.actions):not(#lobbyFromResults):not(.notice){display:none!important}
+#wrappedDeck{position:relative;min-height:min(760px,78vh);border-radius:28px;overflow:hidden;background:#5426a8;isolation:isolate}
+.wrapped-slide{display:none;min-height:min(760px,78vh);padding:clamp(26px,6vw,58px);position:relative;overflow:hidden;flex-direction:column;justify-content:center;animation:wrappedSlideIn .55s cubic-bezier(.2,.8,.2,1) both}
+.wrapped-slide.active{display:flex}
+@keyframes wrappedSlideIn{from{opacity:0;transform:translateX(35px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+.wrapped-slide:before,.wrapped-slide:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:#ffffff12}
+.wrapped-slide:before{width:360px;height:360px;right:-130px;top:-130px}
+.wrapped-slide:after{width:240px;height:240px;left:-100px;bottom:-100px}
+.wrapped-slide.purple{background:linear-gradient(145deg,#5526a8,#21104b)}
+.wrapped-slide.pink{background:linear-gradient(145deg,#e52e83,#7725a9)}
+.wrapped-slide.orange{background:linear-gradient(145deg,#ff7a35,#c42d6b)}
+.wrapped-slide.blue{background:linear-gradient(145deg,#087e9b,#183d91)}
+.wrapped-slide.green{background:linear-gradient(145deg,#087e69,#164d76)}
+.wrapped-slide.gold{background:linear-gradient(145deg,#bd6c18,#8b285f)}
+.wrapped-topline{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:24px}
+.wrapped-slide h2{font-size:clamp(32px,7vw,66px);line-height:1.02;margin:10px 0 18px;letter-spacing:-2px}
+.wrapped-slide .score{font-size:clamp(76px,17vw,132px);color:white;background:none;-webkit-text-fill-color:white;letter-spacing:-6px;line-height:1;margin:18px 0}
+.wrapped-slide .score-label,.wrapped-slide .result-intro,.wrapped-slide p{color:#fff;opacity:.92}
+.wrapped-slide .result-card{background:#ffffff18;border:1px solid #ffffff35;backdrop-filter:blur(8px);margin:12px 0}
+.wrapped-slide .result-card p,.wrapped-slide .result-card small,.wrapped-slide .result-explanation{color:#fff}
+.wrapped-slide .result-explanation{background:#00000020;border-left-color:#fff}
+.wrapped-slide .personality-name,.wrapped-slide .personality-rating,.wrapped-slide .result-number{color:#fff}
+.wrapped-slide .meter{background:#00000035}.wrapped-slide .meter span{background:#fff}
+.wrapped-slide .pill,.wrapped-slide .result-badge{background:#ffffff25;border-color:#ffffff55;color:#fff}
+.wrapped-slide .category-result{border-color:#ffffff45}
+.wrapped-controls{display:flex;align-items:center;gap:12px;padding:16px 4px 4px}
+.wrapped-controls button{min-width:105px}
+.wrapped-progress{display:flex;gap:5px;flex:1}
+.wrapped-progress span{height:4px;border-radius:9px;background:#ffffff30;flex:1;overflow:hidden}
+.wrapped-progress span.done{background:#fff}
+.wrapped-counter{font-size:11px;color:var(--muted);min-width:42px;text-align:right}
+#results.wrapped-mode .actions{margin-top:12px}
+@media(max-width:560px){#wrappedDeck,.wrapped-slide{min-height:72vh;border-radius:20px}.wrapped-slide{padding:27px 22px}.wrapped-slide h2{font-size:39px}.wrapped-controls{gap:7px}.wrapped-controls button{min-width:80px;padding:11px 12px}}
+
+@media(max-width:560px){header{padding:16px 5%}.logo{font-size:17px}.header-note{display:none}main{margin-top:15px}.grid{grid-template-columns:1fr}.options{gap:9px}.option{min-height:66px;padding:14px 8px;font-size:14px}.nav,.actions{flex-direction:column-reverse}}
+
+.wrapped-finale-slide .wrapped-slide-content{min-height:62vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.wrapped-finale{width:100%;padding:clamp(24px,6vw,64px) 16px;text-align:center;color:#fff}
+.wrapped-finale-slide{background:linear-gradient(145deg,#5b21b6 0%,#c026d3 48%,#f97316 100%)!important}
+</style>
+</head>
+<body>
+<header><div class="logo">WE <span>OUTSIDEEE</span> ✦</div><div class="header-note">6-PLAYER FRIENDSHIP WRAPPED</div></header>
+<main>
+<section class="hero"><div class="tag">SIX FRIENDS. ONE SHARED WRAPPED.</div><h1>Friendship <span>Wrapped</span></h1><p>Answer separately on your own phones, use one room code,<br>then reveal how your whole squad matches. 💜</p></section>
+<div id="message" class="hidden"></div>
+
+<section class="panel" id="home">
+ <div class="kicker">CREATE OR JOIN YOUR SQUAD</div><h2>Who's joining the group? 👀</h2>
+ <label for="playerName">Your name or nickname</label><input id="playerName" maxlength="24" placeholder="Enter your name">
+ <div class="grid">
+  <div><h3>Create a room</h3><p class="muted">Be the first to create the shared Friendship Wrapped.</p><label for="roomName">Room name</label><input id="roomName" maxlength="35" placeholder="The usual suspects"><button class="primary full" id="createBtn">Create room ✨</button></div>
+  <div><h3>Join a room</h3><p class="muted">Enter the six-character code shared by your friend.</p><label for="roomCodeInput">Room code</label><input id="roomCodeInput" maxlength="6" placeholder="ABC123" style="text-transform:uppercase"><button class="cyan full" id="joinBtn">Join room →</button></div>
+ </div>
+ <button class="secondary full hidden" id="restoreBtn">Restore my previous session ↻</button>
+ <p class="notice">No account needed. Each phone keeps its own participant ID, while the shared room stores the six people's answers in Supabase. Only share the room code with your group. Your saved session can be restored on this same browser.</p>
+</section>
+
+<section class="panel hidden" id="lobby">
+ <div class="kicker">YOUR SQUAD ROOM</div><h2 id="lobbyTitle">Friendship Wrapped</h2><div class="roomcode" id="roomCode">------</div>
+ <div class="actions"><button class="secondary" id="copyCodeBtn">Copy room code</button><button class="secondary" id="refreshBtn">Refresh members</button></div>
+ <p class="muted">Send this code to the other five people. Everyone completes the questions on their own device.</p>
+ <h3>Squad members <span id="memberCount" class="muted"></span></h3><div id="members"></div>
+ <button class="primary full" id="startBtn">Start my questions →</button>
+ <button class="cyan full hidden" id="viewSavedResultsBtn">View my saved results ✨</button>
+ <p class="notice">You can start before all six people have joined. The group results become more complete as everyone submits their answers.</p>
+ <button class="secondary full" id="homeBtn">Back to start</button>
+</section>
+
+<section class="panel hidden" id="yesQuiz">
+ <div class="topline"><span id="stepLabel">QUESTION 1 OF 30</span><span id="percent">3%</span></div><div class="progress"><span id="progressBar"></span></div>
+ <div class="kicker" id="category"></div><div class="question" id="questionText"></div><div class="hint">Choose YES or NO. Go with your first honest answer.</div>
+ <div class="options" id="yesOptions"></div><div class="nav"><button class="secondary" id="backBtn">← Back</button><button class="primary" id="nextBtn" disabled>Next question →</button></div>
+</section>
+
+<section class="panel hidden" id="personalityQuiz">
+ <div class="topline"><span id="pStep">PERSONALITY 1 OF 8</span><span id="pPercent">13%</span></div><div class="progress"><span id="pBar"></span></div>
+ <div class="kicker">YOUR FRIENDSHIP PERSONALITY</div><div class="question" id="pQuestion"></div><div class="hint">Choose what feels most like you. There are no right or wrong answers.</div>
+ <div class="options" id="pOptions"></div><div class="nav"><button class="secondary" id="pBack">← Back</button><button class="primary" id="pNext" disabled>Next question →</button></div>
+</section>
+
+<section class="panel hidden" id="results">
+ <div id="wrappedDeck" class="hidden" aria-live="polite"></div>
+ <div class="result-hero" id="resultHero">
+  <div class="tag">YOUR SQUAD. YOUR STORY. YOUR WRAPPED.</div>
+  <h2>And the results are in... 🎉</h2>
+  <p class="result-intro">Here's what your answers reveal about your friendship, your individual personalities and the things you share as a group.</p>
+ </div>
+ <div id="personalResult"></div>
+ <h2 class="result-section-title">💜 The squad report</h2>
+ <p class="result-intro">This section combines the answers submitted by your friends. It looks at how often members gave the same Yes or No answer. The more people who complete the quiz, the more representative this report becomes.</p>
+ <div class="result-card"><small>GROUP PARTICIPATION</small><h3 id="groupTitle">Waiting for your squad...</h3><div id="groupProgress"></div><p id="groupSummary" class="result-intro"></p></div>
+ <div id="groupStats"></div>
+ <h2 class="result-section-title">🧩 Meet the personalities</h2>
+ <p class="result-intro">Each person's personality is based on the choices they made in the eight personality questions. These are playful descriptions of your friendship-group roles, not fixed labels.</p>
+ <div id="personalityList"></div>
+ <div class="actions"><button class="primary" id="refreshResultsBtn">Refresh group results ↻</button><button class="secondary" id="saveBtn">Download my report (PDF) ↓</button><button class="secondary" id="groupSaveBtn">Download squad report (PDF) ↓</button></div>
+ <button class="secondary full" id="lobbyFromResults">Back to squad room</button>
+ <p class="notice">Friendship Wrapped is made for fun and reflection. It is not a scientific friendship or personality test.</p>
+</section>
+</main>
+<footer>WE OUTSIDEEE ✦ SOME FRIENDSHIPS DESERVE A RECAP.</footer>
+
+<script>
+"use strict";
+const SUPABASE_URL="https://scacatgawfnwjizhqbyb.supabase.co";
+const SUPABASE_KEY="sb_publishable_efXxXreBvkuFOZdVh38BMA_DrRYjKzf";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let room=null,participantToken=null,participantName="",answers=Array(30).fill(null),pAnswers=Array(8).fill(null),qIndex=0,pIndex=0,lastPersonalText="",lastRoomData=null;
+const LAST_SESSION_KEY="friendship_wrapped_last_session_v1";
+function rememberSession(){if(room&&participantToken){localStorage.setItem(LAST_SESSION_KEY,JSON.stringify({code:room.code,name:room.name,token:participantToken,participantName}));}}
+function loadLastSession(){try{return JSON.parse(localStorage.getItem(LAST_SESSION_KEY)||"null");}catch{return null;}}
+function restorePrompt(){const saved=loadLastSession();if(saved?.code&&saved?.token){$("restoreBtn").classList.remove("hidden");$("playerName").value=saved.participantName||"";$("roomCodeInput").value=saved.code;}}
+const questionData=[
+["THE VIBE","Do we ever laugh at something that nobody else understands?"],
+["THE VIBE","Can we sit together without feeling the need to fill every silence?"],
+["THE VIBE","Do we have the kind of friendship where we can be completely weird around each other?"],
+["THE VIBE","Do we sometimes communicate with just a look?"],
+["THE VIBE","Would we still enjoy spending time together without spending any money?"],
+["MEMORIES","Do we have an inside joke that has lasted way longer than it should?"],
+["MEMORIES","Have we ever made a random plan that turned into a memorable day?"],
+["MEMORIES","Do we bring up old memories and laugh like they happened yesterday?"],
+["MEMORIES","Have we ever embarrassed ourselves together in public?"],
+["MEMORIES","Do we have at least one photo together that instantly brings back a good memory?"],
+["KNOWING EACH OTHER","Can I tell when something is bothering you, even when you say you're fine?"],
+["KNOWING EACH OTHER","Do we know each other's comfort food or go-to order?"],
+["KNOWING EACH OTHER","Can we predict how the other person will react to certain situations?"],
+["KNOWING EACH OTHER","Do we know what can instantly put the other person in a good mood?"],
+["KNOWING EACH OTHER","Would we know what to get each other as a thoughtful gift?"],
+["SHOWING UP","Have we supported each other through a genuinely difficult time?"],
+["SHOWING UP","Can we call each other when we need someone to listen?"],
+["SHOWING UP","Do we make an effort to check on each other, even when life gets busy?"],
+["SHOWING UP","Can we be honest with each other without being afraid of being judged?"],
+["SHOWING UP","Would we defend each other when one of us is being treated unfairly?"],
+["THE HONEST PART","Have we ever disagreed but managed to work things out?"],
+["THE HONEST PART","Can we tell each other when something has hurt our feelings?"],
+["THE HONEST PART","Do we both make an effort to initiate plans or conversations?"],
+["THE HONEST PART","Do we respect each other's boundaries and personal space?"],
+["THE HONEST PART","Can we go a while without talking and still pick up where we left off?"],
+["THE FUTURE","Would we genuinely enjoy going on a road trip together?"],
+["THE FUTURE","Is there an experience or destination we both want to try together?"],
+["THE FUTURE","Can you imagine us still being friends years from now?"],
+["THE FUTURE","Would we be willing to make more intentional time for this friendship?"],
+["THE FUTURE","Do you think this friendship is worth putting effort into, even when life changes?"]
+];
+const types={
+party:{name:"The Life of the Party",emoji:"🎉",desc:"You bring energy wherever you go. You love a good laugh and make ordinary moments memorable.",traits:"Energetic • Social • Fun-loving"},
+loyal:{name:"The Loyal One",emoji:"🫶",desc:"You value consistency and showing up. Your people know they can count on you.",traits:"Dependable • Caring • Steady"},
+menace:{name:"The Funny Menace",emoji:"😂",desc:"You bring jokes, mischief and unpredictable energy. Ordinary plans become entertaining stories.",traits:"Playful • Spontaneous • Witty"},
+soft:{name:"The Soft Heart",emoji:"💗",desc:"You notice the little things and care deeply. You make people feel heard and appreciated.",traits:"Thoughtful • Warm • Supportive"},
+adventure:{name:"The Adventurer",emoji:"🧭",desc:"You are open to trying something new. A random plan or unfamiliar place sounds like a story waiting to happen.",traits:"Curious • Bold • Spontaneous"},
+observer:{name:"The Quiet Observer",emoji:"👀",desc:"You notice details others miss. You listen, read the room and choose your moments.",traits:"Observant • Calm • Perceptive"},
+realist:{name:"The Realist",emoji:"🧠",desc:"You value honesty and clear communication. You would rather have a genuine conversation than pretend.",traits:"Direct • Practical • Honest"},
+planner:{name:"The Planner",emoji:"📅",desc:"You turn ideas into actual plans. You like organising things and making sure everyone is included.",traits:"Organised • Thoughtful • Reliable"}
+};
+const pQuestions=[
+{q:"The group chat has gone quiet. What are you most likely to do?",a:[["Send a funny meme to revive it","party"],["Check in on everyone privately","soft"],["Suggest an actual plan","planner"],["Enjoy the peace and observe","observer"]]},
+{q:"A friend calls you with a last-minute plan. Your first reaction?",a:[["I'm already getting ready","adventure"],["What's the plan and who's coming?","party"],["Let me organise the details","planner"],["Depends. Do they need me?","loyal"]]},
+{q:"Your friend is having a rough day. What comes naturally?",a:[["Listen and make them feel understood","soft"],["Show up and help however I can","loyal"],["Give honest advice","realist"],["Try to make them laugh","menace"]]},
+{q:"At a social gathering, where do you usually end up?",a:[["In the middle of the fun","party"],["Having one-on-one conversations","soft"],["Watching everything and joining when I want","observer"],["Making sure everyone is included","loyal"]]},
+{q:"A weekend suddenly becomes free. What sounds best?",a:[["A spontaneous trip somewhere new","adventure"],["A well-planned outing with friends","planner"],["A relaxed catch-up with my favourite people","soft"],["A day of jokes, games and chaos","menace"]]},
+{q:"When your friend makes a questionable decision, you…",a:[["Tell them honestly what I think","realist"],["Stay close and help them through it","loyal"],["Notice the signs before saying anything","observer"],["Try to lighten the mood first","menace"]]},
+{q:"What role do you naturally take in a friend group?",a:[["The one who gets everyone laughing","menace"],["The one who keeps plans moving","planner"],["The one people come to for support","soft"],["The one suggesting new experiences","adventure"]]},
+{q:"Which compliment would mean the most to you?",a:[["You always make things fun","party"],["I know I can count on you","loyal"],["You understand me without judging","soft"],["You always tell me the truth","realist"]]}
+];
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function message(t,type="info"){const el=$("message");el.textContent=t;el.className="status "+type;el.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function clearMessage(){$("message").classList.add("hidden");}
+function show(id){["home","lobby","yesQuiz","personalityQuiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function getToken(code){const key="friendship_wrapped_token_"+code;let t=localStorage.getItem(key);if(!t){t=crypto.randomUUID();localStorage.setItem(key,t);}return t;}
+async function rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw error;return data;}
+async function createRoom(){
+ clearMessage();participantName=$("playerName").value.trim();if(!participantName){message("Enter your name first.","error");return;}
+ $("createBtn").disabled=true;
+ try{
+  participantToken=crypto.randomUUID();
+  const data=await rpc("fw_create_room",{p_room_name:$("roomName").value.trim()||"Friendship Wrapped",p_display_name:participantName,p_token:participantToken});
+  room={code:data.room_code,name:data.room_name};localStorage.setItem("friendship_wrapped_token_"+room.code,participantToken);rememberSession();await openLobby();message("Room created! Share the code with your five friends.","success");
+ }catch(e){message(e.message||"Could not create room. Make sure you have run the Supabase SQL setup.","error");}
+ finally{$("createBtn").disabled=false;}
+}
+async function joinRoom(){
+ clearMessage();participantName=$("playerName").value.trim();const code=$("roomCodeInput").value.trim().toUpperCase();
+ if(!participantName||!code){message("Enter your name and the room code.","error");return;}
+ $("joinBtn").disabled=true;
+ try{
+  participantToken=getToken(code);
+  const data=await rpc("fw_join_room",{p_room_code:code,p_display_name:participantName,p_token:participantToken});
+  room={code:data.room_code,name:data.room_name};rememberSession();await openLobby();const roomData=await getRoomData();const me=(roomData.players||[]).find(p=>p.token===participantToken);if(me?.completed){answers=me.answers||answers;pAnswers=me.personality_answers||pAnswers;participantName=me.display_name||participantName;rememberSession();message("Welcome back! Your saved results are ready.","success");}else{message("You're in! Complete your own questions.","success");}
+ }catch(e){message(e.message||"Could not join this room.","error");}
+ finally{$("joinBtn").disabled=false;}
+}
+async function getRoomData(){if(!room||!participantToken)throw new Error("Room session missing. Rejoin with the room code.");return await rpc("fw_get_room",{p_room_code:room.code,p_token:participantToken});}
+async function openLobby(){clearMessage();$("lobbyTitle").textContent=room.name;$("roomCode").textContent=room.code;show("lobby");await refreshLobby();}
+async function refreshLobby(){
+ try{const data=await getRoomData();lastRoomData=data;const players=data.players||[];const me=players.find(p=>p.token===participantToken);$("memberCount").textContent=`(${players.length}/6)`;$("members").innerHTML=players.map(p=>`<div class="member"><span>${escapeHTML(p.display_name)} ${p.token===participantToken?"(you)":""}</span><strong>${p.completed?"<span style='color:var(--green)'>Completed ✓</span>":"<span style='color:var(--muted)'>In progress</span>"}</strong></div>`).join("")||'<p class="muted">No members yet.</p>';$("viewSavedResultsBtn").classList.toggle("hidden",!me?.completed);if(me?.completed){answers=me.answers||answers;pAnswers=me.personality_answers||pAnswers;participantName=me.display_name||participantName;rememberSession();}}
+ catch(e){message(e.message,"error");}
+}
+async function restorePreviousSession(){
+ clearMessage();const saved=loadLastSession();if(!saved?.code||!saved?.token){message("No saved session was found in this browser.","error");return;}
+ $("restoreBtn").disabled=true;
+ try{participantToken=saved.token;participantName=saved.participantName||$("playerName").value.trim();room={code:saved.code,name:saved.name||"Friendship Wrapped"};const data=await getRoomData();room.name=data.room_name||room.name;lastRoomData=data;const me=(data.players||[]).find(p=>p.token===participantToken);if(!me)throw new Error("Saved participant session was not found. Join again with the room code.");participantName=me.display_name||participantName;answers=me.answers||Array(30).fill(null);pAnswers=me.personality_answers||Array(8).fill(null);rememberSession();await openLobby();if(me.completed){await renderResults();show("results");$("results").classList.add("wrapped-mode");animateResultPage();message("Your saved Friendship Wrapped has been restored!","success");}else{message("Your previous room has been restored. Completed results are saved; unfinished answers are only saved when you submit the full quiz.","success");}}
+ catch(e){message(e.message||"Could not restore this session. Check your internet connection and try joining with the room code.","error");}
+ finally{$("restoreBtn").disabled=false;}
+}
+async function viewSavedResults(){try{await renderResults();show("results");$("results").classList.add("wrapped-mode");animateResultPage();}catch(e){message(e.message||"Could not load your saved results.","error");}}
+async function copyCode(){try{await navigator.clipboard.writeText(room.code);message("Room code copied!","success");}catch{message("Share this code: "+room.code,"info");}}
+async function startQuestions(){
+ try{const data=await getRoomData();const me=(data.players||[]).find(p=>p.token===participantToken);if(me?.completed){answers=me.answers||answers;pAnswers=me.personality_answers||pAnswers;await renderResults();show("results");$("results").classList.add("wrapped-mode");animateResultPage();message("You have already completed this Wrapped. Your saved results are ready.","success");return;}}
+ catch(e){message(e.message||"Could not check your saved progress.","error");return;}
+ answers=Array(30).fill(null);pAnswers=Array(8).fill(null);qIndex=0;pIndex=0;show("yesQuiz");renderYes();
+}
+function renderYes(){
+ const [cat,q]=questionData[qIndex],n=qIndex+1,p=Math.round(n/30*100);$("stepLabel").textContent=`QUESTION ${n} OF 30`;$("percent").textContent=p+"%";$("progressBar").style.width=p+"%";$("category").textContent=cat;$("questionText").textContent=q;$("yesOptions").innerHTML="";
+ [{label:"YES ✓",value:true,kind:"yes"},{label:"NO ✕",value:false,kind:"no"}].forEach(o=>{const b=document.createElement("button");b.className="option "+(answers[qIndex]===o.value?"selected "+o.kind:"");b.textContent=o.label;b.onclick=()=>{answers[qIndex]=o.value;renderYes();};$("yesOptions").appendChild(b);});
+ $("backBtn").disabled=qIndex===0;$("nextBtn").disabled=answers[qIndex]===null;$("nextBtn").textContent=qIndex===29?"Continue to personality →":"Next question →";
+}
+function nextYes(){if(answers[qIndex]===null)return;if(qIndex<29){qIndex++;renderYes();}else{pIndex=0;show("personalityQuiz");renderPersonality();}}
+function backYes(){if(qIndex>0){qIndex--;renderYes();}}
+function renderPersonality(){
+ const q=pQuestions[pIndex],n=pIndex+1,p=Math.round(n/8*100);$("pStep").textContent=`PERSONALITY ${n} OF 8`;$("pPercent").textContent=p+"%";$("pBar").style.width=p+"%";$("pQuestion").textContent=q.q;$("pOptions").innerHTML="";
+ q.a.forEach(([label,type])=>{const b=document.createElement("button");b.className="option "+(pAnswers[pIndex]===type?"selected choice":"");b.textContent=label;b.onclick=()=>{pAnswers[pIndex]=type;renderPersonality();};$("pOptions").appendChild(b);});
+ $("pBack").disabled=pIndex===0;$("pNext").disabled=pAnswers[pIndex]===null;$("pNext").textContent=pIndex===7?"Save and reveal my Wrapped ✨":"Next question →";
+}
+function nextPersonality(){if(pAnswers[pIndex]===null)return;if(pIndex<7){pIndex++;renderPersonality();}else{finishPersonality();}}
+function personalityType(){
+ const validTypes = [
+  "party","loyal","menace","soft",
+  "adventure","observer","realist","planner"
+ ];
+
+ if(pAnswers.length !== 8 ||
+    pAnswers.some(t => !validTypes.includes(t))){
+   throw new Error("Please complete all 8 personality questions.");
+ }
+
+ const counts = {};
+ pAnswers.forEach(t => {
+  counts[t] = (counts[t] || 0) + 1;
+ });
+
+ return Object.keys(counts).sort(
+  (a,b) => counts[b] - counts[a]
+ )[0];
+}
+async function finishPersonality(){
+ const type=personalityType();$("pNext").disabled=true;
+ try{
+  await rpc("fw_save_answers",{p_room_code:room.code,p_token:participantToken,p_answers:answers,p_personality_answers:pAnswers,p_personality_type:type});
+  await renderResults();show("results");$("results").classList.add("wrapped-mode");animateResultPage();message("Your Friendship Wrapped is ready! 🎉","success");
+ }catch(e){$("pNext").disabled=false;message(e.message||"Could not save your answers. Please try again.","error");}
+}
+function renderPersonal(){
+ const yes=answers.filter(Boolean).length,no=30-yes,pct=Math.round(yes/30*100),type=personalityType(),t=types[type];
+ let level,explanation;
+ if(pct>=90){level="THE UNMATCHED ENERGY";explanation="You said YES to almost everything. Your answers suggest that you recognise many of the same positive experiences and qualities in this friendship.";}
+ else if(pct>=75){level="THE SOLID CONNECTION";explanation="Most of your answers were YES. You seem to recognise a lot of shared memories, understanding and effort in this friendship.";}
+ else if(pct>=55){level="THE GOOD MIX";explanation="Your answers are a mixture of YES and NO. There are plenty of things you connect on, alongside areas where your experiences or expectations may differ.";}
+ else if(pct>=35){level="THE WORK IN PROGRESS";explanation="You answered NO to more questions than YES. This could point to opportunities to communicate more, make memories or become more intentional about the friendship.";}
+ else{level="THE DIFFERENT WORLDS";explanation="Your answers suggest that many of the experiences in the quiz do not currently describe this friendship. That is not a final judgement; friendships can change with time and effort.";}
+ const personalityCount=pAnswers.filter(x=>x===type).length;
+ $("personalResult").innerHTML=`
+ <div class="result-hero animate-in"><div class="kicker">YOUR PERSONAL FRIENDSHIP WRAPPED</div><div class="emoji">${t.emoji}</div><h2>${escapeHTML(participantName)}</h2><div class="score" data-count="${yes}" data-suffix="/30">0/30</div><div class="score-label">YES ANSWERS</div><div class="meter"><span data-fill="${pct}"></span></div><div class="result-badge">${pct}% YES</div><h2>${level}</h2><p class="result-intro">${explanation}</p><div class="pills"><span class="pill">${yes} YES answers</span><span class="pill">${no} NO answers</span></div><div class="result-explanation"><strong>What is this percentage?</strong><br>It is your personal Yes-answer rate across the 30 questions. It describes how many statements you personally agreed with. It is not a score measuring how much your friends like you, and it is not the group's agreement percentage.</div></div>
+ <div class="result-card animate-in"><small>YOUR FRIENDSHIP PERSONALITY</small><div class="personality-name">${t.emoji} ${t.name}</div><div class="personality-rating">${personalityCount}/8</div><p>You selected answers linked to this personality ${personalityCount} times out of the eight personality questions.</p><p style="margin-top:10px">${t.desc}</p><p style="margin-top:10px"><strong>${t.traits}</strong></p><div class="result-explanation"><strong>What does this personality mean?</strong><br>It is the personality type that appeared most frequently in your eight choices. It is a fun interpretation of the role you may naturally take in your friendship group, not a permanent description of who you are.</div></div>`;
+ lastPersonalText=`FRIENDSHIP WRAPPED\nName: ${participantName}\nYes answers: ${yes}/30 (${pct}%)\nNo answers: ${no}/30\nPersonality: ${t.name}\n${t.desc}\n`;
+}
+function pairAgreement(players,start,end){
+ let total=0,match=0;for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++)for(let q=start;q<end;q++){const a=players[i].answers?.[q],b=players[j].answers?.[q];if(typeof a==="boolean"&&typeof b==="boolean"){total++;if(a===b)match++;}}
+ return total?Math.round(match/total*100):null;
+}
+async function renderResults(){
+ const data=await getRoomData(),players=data.players||[],me=players.find(p=>p.token===participantToken);lastRoomData=data;
+ if(me){answers=me.answers||answers;pAnswers=me.personality_answers||pAnswers;participantName=me.display_name||participantName;}
+ renderPersonal();
+ const complete=players.filter(p=>p.completed&&Array.isArray(p.answers)&&p.answers.length===30);
+ $("groupTitle").textContent=`${players.length} of 6 joined • ${complete.length} completed`;
+ $("groupProgress").innerHTML=`<div class="meter"><span data-fill="${Math.round(players.length/6*100)}"></span></div><p class="muted">${players.length} people have joined this room. ${complete.length} have finished all 38 questions.</p>`;
+ $("groupSummary").textContent=complete.length<2?"The group report needs at least two completed participants. Ask your friends to finish their questions, then refresh this page.":`${complete.length} people have completed the quiz. Their answers are now being compared to reveal the squad's shared patterns.`;
+ $("groupStats").innerHTML="";
+ if(complete.length>=2){
+  const overall=pairAgreement(complete,0,30);
+  const cats=[
+   {name:"The Vibe",start:0,end:5,description:"Looks at shared humour, comfort, silence and how naturally you enjoy each other's company."},
+   {name:"Memories",start:5,end:10,description:"Explores shared experiences, inside jokes, spontaneous plans and memories you have made together."},
+   {name:"Knowing Each Other",start:10,end:15,description:"Looks at how well you recognise each other's moods, preferences and reactions."},
+   {name:"Showing Up",start:15,end:20,description:"Explores support, checking in, listening, trust and being there when it matters."},
+   {name:"The Honest Part",start:20,end:25,description:"Looks at communication, resolving disagreements, effort and respecting boundaries."},
+   {name:"The Future",start:25,end:30,description:"Explores future plans, shared experiences and whether you want to keep investing in the friendship."}
+  ];
+  const catScores=cats.map(c=>({...c,score:pairAgreement(complete,c.start,c.end)}));
+  const best=[...catScores].sort((a,b)=>b.score-a.score)[0],lowest=[...catScores].sort((a,b)=>a.score-b.score)[0];
+  let groupLevel,groupExplanation;
+  if(overall>=85){groupLevel="THE SQUAD IS IN SYNC";groupExplanation="Your group gave very similar answers across the quiz. You seem to share many of the same views and experiences.";}
+  else if(overall>=70){groupLevel="THE STRONG CONNECTION";groupExplanation="Your squad has a strong amount of agreement. There are differences, but most answers show considerable overlap.";}
+  else if(overall>=55){groupLevel="THE INTERESTING MIX";groupExplanation="Your squad shares some perspectives but also sees certain parts of friendship differently. That mix can make conversations interesting.";}
+  else if(overall>=40){groupLevel="DIFFERENT PERSPECTIVES";groupExplanation="Your group has quite a few different answers. It may be worth discussing what each person expects from the friendship.";}
+  else{groupLevel="THE UNPREDICTABLE SQUAD";groupExplanation="Your answers differ quite a bit. You may experience the friendship in different ways, so take the results as an invitation to understand one another better.";}
+  $("groupStats").innerHTML=`
+   <div class="result-card animate-in"><small>YOUR OVERALL GROUP AGREEMENT</small><div class="score" data-count="${overall}" data-suffix="%">0%</div><div class="meter"><span data-fill="${overall}"></span></div><h3>${groupLevel}</h3><p>${groupExplanation}</p><div class="result-explanation"><strong>How is this calculated?</strong><br>Every completed person's Yes/No answers are compared with every other completed person's answers, question by question. The percentage represents how often the answers match. It measures similarity of answers, not the strength or value of your friendship.</div></div>
+   <div class="result-card animate-in"><small>YOUR SQUAD'S STRONGEST AREA</small><h3>🏆 ${best.name}</h3><div class="result-number">${best.score}% agreement</div><p>${best.description}</p><div class="result-explanation">This is the category where your completed members gave the most similar answers. It may be an area where you share experiences or expectations.</div></div>
+   <div class="result-card animate-in"><small>AN AREA TO EXPLORE</small><h3>💬 ${lowest.name}</h3><div class="result-number">${lowest.score}% agreement</div><p>${lowest.description}</p><div class="result-explanation">This is the category with the least agreement. It does not mean something is wrong. It could simply mean that members have different experiences, expectations or opinions. Use it as a conversation starter.</div></div>
+   <div class="result-card animate-in"><small>THE FULL CATEGORY BREAKDOWN</small><h3>Where does your squad stand?</h3>${catScores.map(c=>`<div class="category-result"><strong>${c.name}</strong><div class="meter"><span data-fill="${c.score}"></span></div><div class="topline"><span>${c.description}</span><strong>${c.score}%</strong></div></div>`).join("")}</div>`;
+ }else{$("groupStats").innerHTML=`<div class="result-card animate-in"><small>GROUP AGREEMENT</small><h3>Waiting for more answers 👀</h3><p>At least two people must complete the quiz before a group agreement percentage can be calculated.</p></div>`;}
+ $("personalityList").innerHTML=players.map(p=>{const t=types[p.personality_type]||null;return `<div class="result-card animate-in"><small>${escapeHTML(p.display_name)}</small><h3>${t?`${t.emoji} ${t.name}`:"Personality pending"}</h3><p>${t?t.desc:"This person has not submitted their personality answers yet."}</p><div class="result-explanation">Status: ${p.completed?"All questions completed ✓":"Still waiting for answers"}</div></div>`;}).join("")||'<p class="muted">No members have joined yet.</p>';
+ lastPersonalText+=`\nGROUP ROOM: ${room.code}\nGROUP MEMBERS: ${players.length}/6\nGROUP COMPLETED: ${complete.length}/${players.length}\nGROUP AGREEMENT: ${complete.length>=2?pairAgreement(complete,0,30)+"%":"Not available yet"}\n`;
+ buildWrappedPresentation();
+
+}
+
+function makeWrappedSlide(content,theme,label){
+ const slide=document.createElement('article');slide.className=`wrapped-slide ${theme}`;
+ const top=document.createElement('div');top.className='wrapped-topline';top.textContent=`FRIENDSHIP WRAPPED 2026 • ${label}`;slide.appendChild(top);
+ const body=document.createElement('div');body.className='wrapped-slide-content';
+ const clone=content.cloneNode(true);clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ if(clone.hasAttribute('id'))clone.removeAttribute('id');body.appendChild(clone);slide.appendChild(body);return slide;
+}
+function buildWrappedPresentation(){
+ const deck=$('wrappedDeck');deck.innerHTML='';const slides=[];
+ const hero=$('resultHero');if(hero)slides.push(makeWrappedSlide(hero,'purple','THE REVEAL'));
+ Array.from($('personalResult').children).forEach((el,i)=>slides.push(makeWrappedSlide(el,i%2?'orange':'pink',i===0?'YOUR NUMBER':'YOUR PERSONALITY')));
+ const groupHeading=document.querySelector('#results .result-section-title');
+ const participation=$('groupTitle')?.closest('.result-card');
+ if(groupHeading){const intro=document.createElement('div');intro.innerHTML=`<h2>THE SQUAD REPORT</h2><p class="result-intro">Here is what your group said when all the answers came together.</p>`;if(participation)intro.appendChild(participation.cloneNode(true));slides.push(makeWrappedSlide(intro,'blue','THE GROUP'));}
+ Array.from($('groupStats').children).forEach((el,i)=>slides.push(makeWrappedSlide(el,['blue','green','gold','purple'][i%4],['THE BIG PICTURE','YOUR STRONGEST AREA','ROOM TO EXPLORE','THE BREAKDOWN'][i%4]||'SQUAD STATS')));
+ const personalityHeading=[...document.querySelectorAll('#results .result-section-title')].find(el=>el.textContent.includes('Meet the personalities'));
+ if(personalityHeading){const intro=document.createElement('div');intro.innerHTML='<h2>MEET YOUR PEOPLE</h2><p class="result-intro">Six people. Six different energies. Here is the role each person brings to the squad.</p>';slides.push(makeWrappedSlide(intro,'pink','THE LINE-UP'));}
+ Array.from($('personalityList').children).forEach((el,i)=>slides.push(makeWrappedSlide(el,['pink','purple','orange','blue','green','gold'][i%6],'SQUAD PERSONALITY')));
+ const expl=[...document.querySelectorAll('#results .result-card')].find(el=>el.textContent.includes('HOW TO READ YOUR WRAPPED'));
+ if(expl)slides.push(makeWrappedSlide(expl,'purple','ONE LAST THING'));
+ const finale=document.createElement('div');
+ finale.className='wrapped-finale';
+ finale.innerHTML='<div style="font-size:clamp(3rem,10vw,6rem);line-height:1;margin-bottom:24px">✦</div><p style="letter-spacing:.22em;font-weight:800;font-size:.8rem">UNTIL THE NEXT CHAPTER</p><h1 style="font-size:clamp(3.2rem,11vw,7rem);line-height:.95;margin:18px 0">Same time<br>next year.</h1><p style="font-size:clamp(1.1rem,3vw,1.5rem);max-width:580px;margin:0 auto;line-height:1.5">More memories. More inside jokes. More stories we will probably never let each other forget.</p><p style="font-weight:800;letter-spacing:.12em;margin-top:38px">SAME SQUAD. NEW STORIES. ❤️</p>';
+ const finalSlide=makeWrappedSlide(finale,'purple','SEE YOU NEXT YEAR');
+ finalSlide.classList.add('wrapped-finale-slide');
+ slides.push(finalSlide);
+ slides.forEach((slide,i)=>{slide.dataset.index=i;deck.appendChild(slide)});
+ const controls=document.createElement('div');controls.className='wrapped-controls';
+ controls.innerHTML='<button class="secondary" type="button" id="wrappedPrev">← Back</button><div class="wrapped-progress" id="wrappedProgress"></div><span class="wrapped-counter" id="wrappedCounter"></span><button class="primary" type="button" id="wrappedNext">Next →</button>';
+ deck.appendChild(controls);
+ const progress=$('wrappedProgress');slides.forEach(()=>{const seg=document.createElement('span');progress.appendChild(seg)});
+ let current=0;
+ function showSlide(index){current=Math.max(0,Math.min(index,slides.length-1));slides.forEach((el,i)=>el.classList.toggle('active',i===current));[...progress.children].forEach((el,i)=>el.classList.toggle('done',i<=current));$('wrappedCounter').textContent=`${current+1}/${slides.length}`;$('wrappedPrev').disabled=current===0;$('wrappedNext').textContent=current===slides.length-1?'Replay ↻':'Next →';deck.scrollIntoView({behavior:'smooth',block:'start'});}
+ $('wrappedPrev').onclick=()=>showSlide(current-1);$('wrappedNext').onclick=()=>showSlide(current===slides.length-1?0:current+1);
+ deck.classList.remove('hidden');showSlide(0);
+}
+
+function animateCount(element,target,suffix="%"){
+ const duration=1500,startTime=performance.now();
+ function update(now){const progress=Math.min((now-startTime)/duration,1),eased=1-Math.pow(1-progress,4),value=Math.round(target*eased);element.textContent=value+suffix;if(progress<1)requestAnimationFrame(update);}
+ requestAnimationFrame(update);
+}
+function animateResultPage(){
+ document.querySelectorAll("#results .animate-in").forEach((element,index)=>{element.style.animationDelay=`${Math.min(index*.13,1.5)}s`;});
+ document.querySelectorAll("#results [data-count]").forEach(element=>animateCount(element,Number(element.dataset.count),element.dataset.suffix||"%"));
+ requestAnimationFrame(()=>document.querySelectorAll("#results [data-fill]").forEach(element=>{element.style.width=Number(element.dataset.fill)+"%";}));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function refreshResults(){try{await renderResults();animateResultPage();message("Your group results have been refreshed!","success");}catch(e){message(e.message,"error");}}
+function pdfDownload(filename,title,lines){
+ if(!window.jspdf?.jsPDF){downloadTextFile(filename.replace(/\.pdf$/i,".txt"),[title,"",...lines].join("\n"));message("PDF library could not load, so a text report was downloaded instead.","info");return;}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});const left=16,right=16,usable=178;let y=20;
+ doc.setFont("helvetica","bold");doc.setFontSize(19);doc.text(title,left,y);y+=10;doc.setFont("helvetica","normal");doc.setFontSize(10);
+ const all=lines.flatMap(line=>{const txt=String(line??"");return doc.splitTextToSize(txt,usable);});
+ for(const line of all){if(y>280){doc.addPage();y=18;}doc.text(line,left,y);y+=5;}
+ doc.save(filename);
+}
+function downloadTextFile(filename,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function saveResult(){
+ const yes=answers.filter(v=>v===true).length,no=answers.filter(v=>v===false).length,pct=Math.round(yes/30*100);const type=personalityType(),t=types[type];
+ const lines=[`Participant: ${participantName}`,`Room: ${room?.code||""}`,`Date downloaded: ${new Date().toLocaleString()}`,"",`PERSONAL SCORE: ${yes}/30 YES (${pct}%)`,`NO answers: ${no}/30`,"",`PERSONALITY: ${t.name}`,t.desc,t.traits,"","ALL 30 ANSWERS:",...questionData.map((q,i)=>`${i+1}. [${q[0]}] ${q[1]} — ${answers[i]===true?"YES":answers[i]===false?"NO":"Not answered"}`),"","This is a fun friendship reflection, not a scientific personality test."];
+ pdfDownload("friendship-wrapped-individual-"+(participantName||"result").replace(/[^a-z0-9_-]/gi,"-")+".pdf","FRIENDSHIP WRAPPED 2026 — PERSONAL REPORT",lines);
+}
+function saveGroupResult(){
+ const data=lastRoomData||{players:[]},players=data.players||[],complete=players.filter(p=>p.completed&&Array.isArray(p.answers)&&p.answers.length===30);const lines=[`Room: ${room?.code||data.room_code||""}`,`Room name: ${room?.name||data.room_name||"Friendship Wrapped"}`,`Participants: ${players.length}/6`,`Completed: ${complete.length}/${players.length}`,`Overall agreement: ${complete.length>=2?pairAgreement(complete,0,30)+"%":"Not available (need at least two completed members)"}`,"","GROUP SUMMARY",$("groupSummary").innerText||"No group summary available yet.","", "CATEGORY AND GROUP RESULTS",$("groupStats").innerText||"Group comparison is not available yet.","","SQUAD PERSONALITIES",$("personalityList").innerText||"No participants yet.","","This report compares answer similarity. It does not measure how much friends care about one another."];
+ pdfDownload("friendship-wrapped-squad-"+(room?.code||"report")+".pdf","FRIENDSHIP WRAPPED 2026 — SQUAD REPORT",lines);
+}
+$("createBtn").onclick=createRoom;$("restoreBtn").onclick=restorePreviousSession;$("viewSavedResultsBtn").onclick=viewSavedResults;$("joinBtn").onclick=joinRoom;$("copyCodeBtn").onclick=copyCode;$("refreshBtn").onclick=refreshLobby;$("startBtn").onclick=startQuestions;$("homeBtn").onclick=()=>show("home");
+$("nextBtn").onclick=nextYes;$("backBtn").onclick=backYes;$("pNext").onclick=nextPersonality;
+$("pBack").onclick=()=>{if(pIndex>0){pIndex--;renderPersonality();}else{show("yesQuiz");qIndex=29;renderYes();}};
+$("refreshResultsBtn").onclick=refreshResults;$("saveBtn").onclick=saveResult;$("groupSaveBtn").onclick=saveGroupResult;$("lobbyFromResults").onclick=()=>openLobby();
+$("roomCodeInput").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""));
+restorePrompt();
+</script>
+</body>
+</html>
